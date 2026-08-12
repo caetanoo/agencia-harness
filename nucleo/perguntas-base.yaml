@@ -22,9 +22,9 @@
 #
 # Cada bloco alimenta uma peça do trabalho:
 #   A oferta e mensagem · B persona e segmentação · C diferencial e prova
-#   D objeção e roteiro · E destino do anúncio · F produção e aprovação
+#   BA base instalada e recorrência · D objeção · E destino · F produção
 
-versao: 4
+versao: 5
 
 blocos:
   - id: A
@@ -96,9 +96,57 @@ blocos:
         ajuda: "Se tiver parceiro local, me diz quem é e como a pessoa chega até ele. Isso muda para onde o anúncio manda."
         pesquisavel: false
 
+  - id: BA
+    titulo: A base que vocês já têm
+    ordem: 3
+    perguntas:
+      - id: ba1
+        texto: >-
+          Vocês têm como falar de novo com quem já foi cliente? Lista de contatos, grupo,
+          agenda do WhatsApp?
+        tipo: texto
+        ajuda: >-
+          Pergunto porque o resultado mais rápido quase nunca vem de anúncio pra gente nova.
+          Vem de voltar a falar com quem já confiou em vocês uma vez. Se essa lista existe,
+          ela costuma valer mais que os primeiros meses de campanha.
+        pesquisavel: false
+
+      - id: ba2
+        texto: >-
+          Dos serviços de vocês, quais a pessoa contrata uma vez só e quais ela repete ou
+          renova?
+        tipo: texto
+        ajuda: >-
+          Muda tudo na estratégia. Serviço que renova todo ano pede um tipo de trabalho.
+          Serviço de uma vez só pede outro, e aí o caminho é a pessoa voltar por outro
+          motivo.
+        pesquisavel: false
+
+      - id: ba3
+        texto: "Quem contrata uma coisa com vocês costuma voltar pra outra? Tem combinação que se repete?"
+        tipo: texto
+        ajuda: >-
+          Tipo, quem fez financiamento acaba fazendo seguro depois. Se isso acontece, é o
+          caminho mais barato de venda que existe.
+        pesquisavel: false
+        so_call: true
+
+      - id: ba4
+        texto: "Mais ou menos quantas pessoas já passaram por vocês desde que abriram?"
+        tipo: texto
+        ajuda: "Não precisa ser exato, uma ordem de grandeza já ajuda."
+        pesquisavel: false
+        so_call: true
+
+      - id: ba5
+        texto: "Quando foi a última vez que vocês falaram com a base toda de uma vez? O que aconteceu?"
+        tipo: texto
+        pesquisavel: false
+        so_call: true
+
   - id: C
     titulo: Por que escolhem vocês
-    ordem: 3
+    ordem: 4
     perguntas:
       - id: c1
         texto: "Quando alguém escolhe vocês em vez de outro, o que costuma pesar na decisão?"
@@ -123,9 +171,21 @@ blocos:
         pesquisavel: true
 
       - id: c4
-        texto: "Quem são os concorrentes que vocês mais encontram pela frente?"
+        texto: "Quem são os concorrentes daí da cidade e da região?"
         tipo: lista
+        ajuda: "Inclui banco, financeira, outro corretor, quem for."
         pesquisavel: true
+
+      - id: c4b
+        texto: >-
+          E tem gente de fora disputando o mesmo cliente? Banco grande, empresa de internet,
+          aplicativo?
+        tipo: texto
+        ajuda: >-
+          Briga com quem é da cidade se ganha por confiança e por conhecer a pessoa. Briga
+          com quem é de fora se ganha por outro caminho. Preciso saber qual dos dois é o
+          seu dia a dia.
+        pesquisavel: false
 
       - id: c5
         texto: "Me conta a história do cliente que vocês mais se orgulham de ter atendido."
@@ -136,7 +196,7 @@ blocos:
 
   - id: D
     titulo: O que atrapalha a venda
-    ordem: 4
+    ordem: 5
     perguntas:
       - id: d1
         texto: >-
@@ -159,7 +219,7 @@ blocos:
 
   - id: E
     titulo: Como a pessoa fala com vocês
-    ordem: 5
+    ordem: 6
     perguntas:
       - id: e1
         texto: "Quando alguém interessado aparece hoje, por onde ele fala com vocês e quem responde primeiro?"
@@ -178,6 +238,14 @@ blocos:
           anúncio decide nos primeiros minutos e some depois.
         pesquisavel: false
 
+      - id: e0
+        texto: "Qual o horário que vocês atendem? E fim de semana, alguém olha?"
+        tipo: texto
+        ajuda: >-
+          Serve pra decidir quando o anúncio fica no ar. Anunciar de madrugada com ninguém
+          pra responder é queimar dinheiro, e com verba curta isso pesa.
+        pesquisavel: false
+
       - id: e3
         texto: >-
           Se amanhã chegassem 15 pessoas interessadas num dia só, o que aconteceria? Quantas
@@ -192,24 +260,17 @@ blocos:
 
   - id: F
     titulo: O que vocês já têm
-    ordem: 6
+    ordem: 7
     perguntas:
       - id: f1
         texto: >-
-          Alguém já rodou anúncio pago no Instagram ou Facebook para vocês? Quem foi, quando,
-          e vocês ainda falam com essa pessoa?
+          Alguém já rodou anúncio pago no Instagram ou Facebook pra vocês? E quem tem a senha
+          das redes hoje, é conta da empresa ou perfil pessoal de alguém?
         tipo: texto
         ajuda: >-
-          Se já rodou, tem uma conta antiga em algum lugar e recuperar ela poupa semanas. Se
-          a pessoa sumiu, isso também é importante saber.
-        pesquisavel: false
-
-      - id: f2
-        texto: "Quem tem a senha do Instagram e do Facebook hoje? É conta da empresa ou perfil pessoal de alguém?"
-        tipo: texto
-        ajuda: >-
-          Não me manda senha. Só preciso saber em nome de quem está. O acesso certo é por
-          convite, e se estiver no perfil de alguém que saiu, resolver isso leva dias.
+          Não me manda senha, só preciso saber em nome de quem está. Se já rodou anúncio, tem
+          uma conta antiga em algum lugar e recuperar ela poupa semanas. E se estiver no
+          perfil de alguém que saiu da empresa, resolver isso leva dias.
         pesquisavel: false
 
       - id: f3

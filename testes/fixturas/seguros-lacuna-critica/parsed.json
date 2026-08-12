@@ -1,0 +1,6 @@
+{ "campos": {
+  "premio_medio":          { "status": "respondido", "valor": 1800, "fonte": "pergunta A2", "citacao": "gira em torno de 1800 por ano" },
+  "pct_comissao":          { "status": "respondido", "valor": 0.18, "fonte": "pergunta A3", "citacao": "a gente fica com 18%" },
+  "horizonte_anos":        { "status": "respondido", "valor": 3,    "fonte": "padrao",      "citacao": "-" },
+  "capacidade_atendimento":{ "status": "parcial",    "valor": null, "citacao": "a gente da conta de bastante" }
+} }

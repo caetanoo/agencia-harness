@@ -1,0 +1,32 @@
+slug: seguros
+nome: Corretagem de seguros
+
+modelo_receita:
+  # O portão DERIVA as variáveis livres desta fórmula. Não existe lista paralela
+  # escrita à mão — foi exatamente essa duplicação que produziu o bug da v2,
+  # em que taxa_renovacao estava na fórmula, fora da lista, e era inventada.
+  formula: "premio_medio * pct_comissao * (1 + taxa_renovacao * horizonte_anos)"
+
+  # Exigidas ALÉM das da fórmula: não entram na conta de receita, mas sem elas o
+  # plano de mídia não se sustenta.
+  variaveis_criticas:
+    - capacidade_atendimento
+
+  unidade: BRL_por_apolice_ano
+
+campos_extras:
+  - ticket_medio_mensal
+  - taxa_fechamento
+  - tempo_resposta_minutos
+
+compliance: compliance.md
+
+conhecimento:
+  - conhecimento/corretagem-br.md
+  - conhecimento/trafego-setor-regulado.md
+
+benchmarks: {}   # vazio é válido — vira lacuna declarada, nunca número inventado.
+                 # Preenchido por /cliente-review e /cliente-encerrar, a partir de
+                 # dado observado. Sem esses fluxos o harness não aprende entre clientes.
+
+blocos_intake: perguntas.yaml

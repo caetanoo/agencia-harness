@@ -1,126 +1,54 @@
-# Blocos de crédito com garantia e correspondente bancário.
+# Perguntas específicas de crédito com garantia — escopo MARKETING.
 #
-# Diferença central em relação a seguros: a comissão vem do VALOR LIBERADO, uma
-# vez, e passa por aprovação de banco. Por isso a pergunta sobre taxa de
-# aprovação existe aqui e não existe lá — e é ela que costuma derrubar a conta.
+# O que NÃO perguntamos: comissão, margem, faturamento, taxa de aprovação do
+# banco. É informação de negócio, é invasivo vindo de quem faz marketing, e não
+# é necessário para construir campanha.
+#
+# O que perguntamos: o que ajuda a escolher a mensagem, o público e o momento.
 
-versao: 1
+versao: 2
 
 blocos:
-  - id: A
-    titulo: Os números das operações
-    ordem: 1
+  - id: G
+    titulo: Sobre os produtos de crédito
+    ordem: 7
     perguntas:
-      - id: a1
+      - id: g1
         texto: >-
-          Nas operações de crédito com garantia que vocês fecharam este ano, qual foi o
-          valor liberado mais comum? Se muda muito entre imóvel e veículo, separe.
-        tipo: numero
-        preenche: valor_medio_credito
+          Nos empréstimos com garantia que vocês fazem, qual faixa de valor é a mais
+          comum? Uma faixa aproximada basta.
+        tipo: texto
         ajuda: >-
-          O valor que caiu na conta do cliente, não o valor do bem dado em garantia.
-          Se preferir, me dê o menor e o maior que vocês fizeram, e eu trabalho com a faixa.
+          Não preciso de número exato nem de nada financeiro de vocês. É só para saber com
+          que tipo de pessoa a gente está falando — quem busca R$ 30 mil e quem busca
+          R$ 300 mil são públicos diferentes e pedem anúncios diferentes.
         pesquisavel: false
 
-      - id: a2
+      - id: g2
         texto: >-
-          Quanto vocês recebem de comissão, em percentual do valor liberado? Se muda por
-          produto ou por banco, diga a faixa e qual banco responde pela maior parte.
-        tipo: numero
-        preenche: pct_comissao
-        ajuda: "Se for tabelado por parceiro, o número do parceiro que mais gira já resolve."
-        pesquisavel: false
-
-      - id: a3
-        texto: >-
-          De cada 10 pedidos que vocês mandam para o banco, quantos são aprovados? E o
-          que mais derruba os que não passam?
-        tipo: numero
-        preenche: taxa_aprovacao
-        ajuda: >-
-          Esta é a pergunta que mais muda a conta, e a que quase ninguém tem na ponta da
-          língua. Um pedido reprovado consumiu o mesmo dinheiro de anúncio e o mesmo
-          trabalho de vocês, e não gerou receita. Saber o que derruba também diz para
-          quem a gente NÃO deve anunciar.
-        pesquisavel: false
-
-      - id: a4
-        texto: "De cada 10 pessoas que pedem uma simulação, quantas chegam a assinar?"
-        tipo: numero
-        preenche: taxa_fechamento
-        ajuda: >-
-          É o que separa custo por contato de custo por cliente. Se nunca mediram, diga
-          isso — vira a primeira coisa que a gente passa a medir.
-        pesquisavel: false
-
-      - id: a5
-        texto: "Do primeiro contato até o dinheiro cair na conta do cliente, quantos dias costuma levar?"
+          Do primeiro contato até resolver, quanto tempo costuma levar? Dias, semanas?
         tipo: numero
         preenche: dias_ate_liberacao
         ajuda: >-
-          Importa para saber quando cobrar resultado. Se o ciclo é de 45 dias, julgar a
-          campanha em 30 é julgar cedo demais.
+          Importa para combinarmos quando faz sentido cobrar resultado. Se o processo leva
+          45 dias, julgar a campanha em 30 é julgar cedo.
         pesquisavel: false
 
-      - id: a6
-        texto: "Quantas operações vocês fecham por mês hoje, em média?"
-        tipo: numero
-        preenche: operacoes_mes
-        pesquisavel: false
-        so_call: true
-
-  - id: B
-    titulo: O que vocês querem vender
-    ordem: 2
-    perguntas:
-      - id: b1
-        texto: >-
-          Entre empréstimo com garantia de imóvel, com garantia de veículo, financiamento
-          imobiliário e os demais, qual você quer que o anúncio traga primeiro? E por quê
-          esse?
-        tipo: texto
-        ajuda: >-
-          Escolher todos é escolher nenhum: cada produto fala com uma pessoa diferente,
-          num momento diferente. Começar por um e acertar rende mais que espalhar.
-        pesquisavel: false
-
-      - id: b2
-        texto: >-
-          Descreva a pessoa que vocês NÃO conseguem atender: aquela que pede, vocês
-          mandam para o banco e volta reprovada quase sempre.
-        tipo: texto
-        ajuda: >-
-          Vale ouro. É com isso que a gente evita gastar anúncio atraindo quem já se sabe
-          que não passa — e esse desperdício costuma ser a maior parte da verba nos
-          primeiros meses.
-        pesquisavel: false
-
-      - id: b3
-        texto: "Com quais bancos e parceiros vocês trabalham, e qual responde pela maior parte das operações?"
+      - id: g3
+        texto: "Com quais bancos e parceiros vocês trabalham?"
         tipo: lista
         ajuda: >-
           Preciso também para o texto do anúncio: material de crédito exige identificar a
-          instituição e informar o custo efetivo total.
+          instituição e informar o custo total.
         pesquisavel: false
 
-      - id: b4
+      - id: g4
         texto: >-
-          Qual produto dá mais retorno considerando comissão E o trabalho de fazer
-          acontecer?
+          Vocês têm as habilitações para anunciar crédito e seguro, e em nome de quem
+          estão?
         tipo: texto
         ajuda: >-
-          Nem sempre é o de maior comissão. Um produto que paga bem mas consome três
-          semanas de papelada pode render menos que um de ticket menor e giro rápido.
-        pesquisavel: false
-        so_call: true
-
-      - id: b5
-        texto: >-
-          Vocês têm as habilitações necessárias para anunciar crédito e seguro? Quais são
-          e em nome de quem estão?
-        tipo: texto
-        ajuda: >-
-          Registro SUSEP para seguro, e o vínculo de correspondente bancário para crédito.
-          Algumas plataformas exigem comprovação para liberar anúncio do setor financeiro,
-          e isso é fila — se faltar algo, descobrir agora evita travar o lançamento.
+          Registro SUSEP para seguro e o vínculo de correspondente para crédito. Algumas
+          plataformas exigem comprovação para liberar anúncio do setor financeiro, e isso
+          é fila — descobrir agora evita travar o lançamento.
         pesquisavel: true

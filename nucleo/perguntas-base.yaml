@@ -1,178 +1,241 @@
 # Blocos universais do intake — valem para qualquer vertical.
 #
-# DUAS REGRAS DE REDAÇÃO, e elas não são estilo:
+# ESCOPO: MARKETING. Não somos consultoria de negócio. Não perguntamos margem,
+# comissão, faturamento nem taxa de aprovação — é invasivo e não é necessário
+# para construir campanha. Se o cliente contar por conta própria, ótimo; pedir,
+# não pedimos.
 #
-# 1. ZERO JARGÃO NOSSO. O dono do negócio não sabe o que é pixel, Business
-#    Manager, CAC ou funil. Pergunte pela EXPERIÊNCIA dele, não pelo artefato
-#    técnico. "Alguém já rodou anúncio pra vocês?" extrai a mesma informação que
-#    "existe Business Manager?" — e é respondível.
+# TRÊS REGRAS DE REDAÇÃO:
 #
-# 2. PERGUNTA RASA GERA RESPOSTA RASA. "Quem é seu cliente ideal?" devolve
-#    "todo mundo que precisa". Pergunte por INSTÂNCIA CONCRETA ("os três
-#    últimos que fecharam"), por GATILHO ("o que fez procurar naquele dia") e
-#    pelo CASO DE FALHA ("a última vez que não deu certo"). O caso de falha é
-#    onde mora a informação que ninguém oferece espontaneamente.
+# 1. ZERO JARGÃO NOSSO. Ele não sabe o que é pixel, ICP, funil ou CPL. Pergunte
+#    pela experiência dele, não pelo nosso artefato.
 #
-# Campos: id · texto · tipo · preenche · ajuda · pesquisavel · so_call
+# 2. DO SIMPLES AO PROFUNDO. Começa fácil ("o que vocês fazem?"), aquece, e só
+#    então pede o que exige pensar. Formulário que abre com pergunta difícil é
+#    formulário abandonado na primeira linha.
+#
+# 3. PERGUNTA RASA GERA RESPOSTA RASA. "Qual seu público-alvo?" devolve "todo
+#    mundo que precisa". Peça instância concreta ("os três últimos que
+#    fecharam"), gatilho ("o que aconteceu antes de te procurarem") e caso de
+#    falha ("a última vez que não deu certo") — é aí que está o que ninguém
+#    conta espontaneamente.
+#
+# Cada bloco existe para alimentar uma peça do trabalho:
+#   A → oferta e mensagem     B → persona e segmentação
+#   C → diferencial e prova   D → objeção e roteiro
+#   E → destino do anúncio    F → produção e aprovação
 
-versao: 2
+versao: 3
 
 blocos:
+  - id: A
+    titulo: O que vocês fazem
+    ordem: 1
+    perguntas:
+      - id: a1
+        texto: "Em uma frase, como você explica o que a empresa faz para alguém que nunca ouviu falar de vocês?"
+        tipo: texto
+        ajuda: "Do jeito que você falaria numa conversa, sem termo técnico."
+        pesquisavel: false
+
+      - id: a2
+        texto: "Quais serviços vocês oferecem hoje? Liste todos, mesmo os que vendem pouco."
+        tipo: lista
+        pesquisavel: true
+
+      - id: a3
+        texto: "Desses, qual você quer que apareça primeiro no anúncio? E por que esse?"
+        tipo: texto
+        ajuda: >-
+          Anunciar tudo de uma vez é o erro mais caro do começo: cada serviço fala com uma
+          pessoa diferente. Começar por um e acertar rende mais que espalhar.
+        pesquisavel: false
+
+      - id: a4
+        texto: "Qual problema a pessoa está tentando resolver quando procura esse serviço?"
+        tipo: texto
+        ajuda: >-
+          O problema dela, na linguagem dela — não o nome do produto. É isso que vai virar
+          a primeira linha do anúncio.
+        pesquisavel: false
+
+  - id: B
+    titulo: Para quem vocês vendem
+    ordem: 2
+    perguntas:
+      - id: b1
+        texto: >-
+          Pense nos três últimos clientes que fecharam. Quem eram? Idade aproximada, o que
+          fazem da vida, onde moram.
+        tipo: texto
+        ajuda: "Pessoas reais que fecharam, não o cliente ideal imaginado."
+        pesquisavel: false
+
+      - id: b2
+        texto: "O que estava acontecendo na vida de cada um deles que fez procurarem vocês naquele momento?"
+        tipo: texto
+        ajuda: >-
+          Esta é a pergunta mais importante do formulário inteiro. Ninguém acorda querendo
+          contratar — acontece alguma coisa antes. É esse momento que o anúncio precisa
+          alcançar, e é o que separa campanha que funciona de campanha que só aparece.
+        pesquisavel: false
+
+      - id: b3
+        texto: >-
+          Descreva quem vocês NÃO conseguem atender: aquele perfil que procura e nunca dá
+          certo.
+        tipo: texto
+        ajuda: >-
+          Serve para excluir esse público do anúncio. Quem chega e não dá para atender
+          custa exatamente o mesmo que quem fecha, e nos primeiros meses costuma ser a
+          maior parte do gasto.
+        pesquisavel: false
+
+      - id: b4
+        texto: "Em quais cidades vocês atendem? E existe alguém de vocês em cada uma?"
+        tipo: texto
+        ajuda: "Se há parceiro local, diga quem é e como a pessoa chega até ele — isso muda para onde o anúncio manda."
+        pesquisavel: false
+
   - id: C
-    titulo: Quem compra de vocês
+    titulo: Por que escolhem vocês
     ordem: 3
     perguntas:
       - id: c1
-        texto: >-
-          Pense nos três últimos clientes que fecharam com vocês. O que eles tinham em
-          comum, e o que estava acontecendo na vida de cada um que fez procurarem vocês
-          naquele momento?
+        texto: "Quando alguém escolhe vocês em vez de outro, o que costuma pesar na decisão?"
         tipo: texto
-        ajuda: >-
-          O momento importa mais que o perfil. Ninguém acorda querendo um produto
-          financeiro — acontece alguma coisa antes. É esse gatilho que a gente consegue
-          alcançar no anúncio.
+        ajuda: "Se já perguntaram a algum cliente, conte o que ele respondeu — vale mais que a sua leitura."
         pesquisavel: false
 
       - id: c2
-        texto: "Como essas três pessoas chegaram até vocês? Indicação, alguém da equipe foi atrás, já eram clientes?"
+        texto: "O que vocês fazem que os concorrentes daí não fazem, ou fazem pior?"
         tipo: texto
-        ajuda: "Se der, diga a proporção aproximada de cada caminho no total."
+        ajuda: >-
+          Vale coisa pequena e concreta: atender no sábado, resolver sem o cliente sair de
+          casa, conhecer a pessoa pelo nome. Diferencial genérico não vira anúncio.
         pesquisavel: false
 
       - id: c3
         texto: >-
-          Quando alguém pede uma proposta e depois some, o que costuma estar por trás?
-          E em que momento isso acontece?
+          Que prova vocês têm de que entregam? Tempo de mercado, número de clientes,
+          depoimento, caso conhecido na cidade.
         tipo: texto
-        ajuda: >-
-          Não é a objeção que ele fala — é a que ele não fala. Se você já perguntou a
-          alguém que sumiu, conte o que ele respondeu.
-        pesquisavel: false
+        ajuda: "Só o que for verdade e vocês consigam sustentar se alguém perguntar."
+        pesquisavel: true
 
       - id: c4
-        texto: >-
-          Qual foi a última vez que alguém procurou vocês e não deu certo? O que vocês
-          não conseguiram resolver?
-        tipo: texto
-        ajuda: >-
-          Serve para não gastarmos dinheiro atraindo gente que vocês vão precisar recusar.
-          Quem chega e não dá para atender custa o mesmo que quem fecha.
-        pesquisavel: false
+        texto: "Quem são os concorrentes que vocês mais encontram pela frente?"
+        tipo: lista
+        pesquisavel: true
 
       - id: c5
-        texto: "Em quais cidades vocês atendem hoje? Tem alguém de vocês em cada uma, ou é tudo daí?"
+        texto: "Conte a história do cliente que vocês mais se orgulham de ter atendido."
         tipo: texto
-        ajuda: >-
-          Se existe parceiro local, diga quem é e como o cliente chega até ele. Isso muda
-          para onde o anúncio manda a pessoa.
-        pesquisavel: false
-
-      - id: c6
-        texto: "Conte a história do seu melhor cliente: como chegou, por que fechou, e o que vocês fizeram que ele não esperava."
-        tipo: texto
+        ajuda: "É de onde saem os melhores anúncios."
         pesquisavel: false
         so_call: true
 
   - id: D
-    titulo: Como vocês atendem quem chega
+    titulo: O que atrapalha a venda
     ordem: 4
     perguntas:
       - id: d1
-        texto: "Quando chega um pedido novo hoje, quem é a primeira pessoa que responde? E se ela estiver ocupada?"
-        tipo: texto
-        pesquisavel: false
-
-      - id: d2
         texto: >-
-          Se amanhã chegassem 15 pedidos novos num dia só, o que aconteceria? Quantos
-          vocês conseguiriam atender bem de verdade?
-        tipo: numero
-        preenche: capacidade_atendimento
+          O que a pessoa costuma falar quando está com o pé atrás? E quando ela some sem
+          responder, em que etapa isso acontece?
+        tipo: texto
         ajuda: >-
-          Sem heroísmo — o número que dá para sustentar toda semana, com a equipe de hoje.
-          Este é o dado que define quanto a gente pode gastar em anúncio: passar disso
-          gera contato que ninguém responde, e contato não respondido custa o mesmo que
-          o que fecha.
+          A frase dela, do jeito que ela fala. Anúncio bom responde a objeção antes de ela
+          ser dita — e saber onde a pessoa some diz se o problema é o anúncio ou o que vem
+          depois dele.
         pesquisavel: false
 
       - id: d3
-        texto: >-
-          Se alguém manda mensagem no WhatsApp às 19h de uma terça, quando essa pessoa
-          recebe resposta? E num sábado de manhã?
-        tipo: numero
-        preenche: tempo_resposta_minutos
-        ajuda: >-
-          Pergunto assim porque "a gente responde rápido" não dá para usar. Quem chega por
-          anúncio decide nos primeiros minutos, e some depois.
-        pesquisavel: false
-
-      - id: d4
-        texto: "Por onde a conversa acontece, e onde fica anotado quem está esperando retorno?"
+        texto: "Tem alguma coisa que vocês NÃO podem prometer, mesmo sendo verdade?"
         tipo: texto
         ajuda: >-
-          WhatsApp, telefone, presencial? Se WhatsApp, é um número da empresa ou o celular
-          pessoal de alguém? E o acompanhamento é em sistema, planilha ou na memória?
-          Planilha é resposta válida — só preciso saber onde o contato vai parar.
-        pesquisavel: false
-
-      - id: d5
-        texto: "Quando o cliente desiste no meio do processo, em que etapa isso costuma acontecer?"
-        tipo: texto
-        ajuda: >-
-          Na proposta, na papelada, esperando o banco? Cada etapa dessas pede um remédio
-          diferente, e nenhum deles é anúncio.
+          Setor regulado tem limite do que pode ir num anúncio. Se vocês já foram
+          orientados sobre isso, me conte — evita peça reprovada e dor de cabeça.
         pesquisavel: false
 
   - id: E
-    titulo: O que vocês já têm
+    titulo: Como a pessoa fala com vocês
     ordem: 5
     perguntas:
       - id: e1
-        texto: >-
-          Alguém já rodou anúncio pago no Instagram ou no Facebook para vocês? Quem foi,
-          quando, e vocês ainda falam com essa pessoa?
+        texto: "Quando alguém interessado aparece hoje, por onde ele fala com vocês e quem responde primeiro?"
         tipo: texto
-        ajuda: >-
-          Se já rodou, existe uma conta de anúncio antiga em algum lugar — e recuperá-la
-          poupa semanas. Se a pessoa sumiu, também é resposta importante.
+        ajuda: "WhatsApp, telefone, direct, presencial? E se essa pessoa estiver ocupada, quem assume?"
         pesquisavel: false
 
       - id: e2
         texto: >-
-          Quem tem a senha do Instagram e do Facebook hoje? É uma conta da empresa ou o
-          perfil pessoal de alguém?
-        tipo: texto
+          Se alguém manda mensagem às 19h de uma terça, quando recebe resposta? E num
+          sábado de manhã?
+        tipo: numero
+        preenche: tempo_resposta_minutos
         ajuda: >-
-          Não me mande senha. Só preciso saber em nome de quem está, porque o acesso
-          correto é por convite — e se estiver no perfil de alguém que saiu da empresa,
-          resolver isso leva dias e trava o começo.
+          Pergunto assim porque "a gente responde rápido" não dá para usar. Quem vem de
+          anúncio decide nos primeiros minutos e some depois.
         pesquisavel: false
 
       - id: e3
-        texto: "Vocês têm site? Se têm, quem consegue mexer nele hoje?"
+        texto: >-
+          Se amanhã chegassem 15 pessoas interessadas num dia só, o que aconteceria?
+          Quantas vocês conseguiriam atender bem?
+        tipo: numero
+        preenche: capacidade_atendimento
+        ajuda: >-
+          Sem heroísmo — o número que dá para sustentar toda semana, com a equipe de hoje.
+          É o que define quanto podemos gastar por dia: passar disso gera contato que
+          ninguém responde, e ele custa o mesmo que o que fecha.
+        pesquisavel: false
+
+  - id: F
+    titulo: O que vocês já têm
+    ordem: 6
+    perguntas:
+      - id: f1
+        texto: >-
+          Alguém já rodou anúncio pago no Instagram ou Facebook para vocês? Quem foi,
+          quando, e vocês ainda falam com essa pessoa?
+        tipo: texto
+        ajuda: >-
+          Se já rodou, existe uma conta antiga em algum lugar e recuperá-la poupa semanas.
+          Se a pessoa sumiu, isso também é importante saber.
+        pesquisavel: false
+
+      - id: f2
+        texto: "Quem tem a senha do Instagram e do Facebook hoje? É conta da empresa ou perfil pessoal de alguém?"
+        tipo: texto
+        ajuda: >-
+          Não me mande senha. Só preciso saber em nome de quem está — o acesso certo é por
+          convite, e se estiver no perfil de alguém que saiu, resolver leva dias.
+        pesquisavel: false
+
+      - id: f3
+        texto: "Vocês têm site? Quem consegue mexer nele?"
         tipo: texto
         ajuda: "Se não têm, também é resposta — muda o plano e o prazo."
         pesquisavel: true
 
-      - id: e4
+      - id: f4
         texto: "Quem publica nas redes hoje, e com que frequência?"
         tipo: texto
         pesquisavel: true
 
-      - id: e5
-        texto: "Onde ficam guardados o logo, as fotos e os materiais que vocês já usaram?"
+      - id: f5
+        texto: "Onde ficam o logo, as fotos e os materiais que vocês já usaram?"
         tipo: texto
         ajuda: "Arquivo aberto se possível; PNG mandado no WhatsApp serve para começar."
         pesquisavel: false
+        so_call: true
 
-      - id: e6
-        texto: >-
-          Quem vai decidir se um anúncio pode ir ao ar, e essa pessoa consegue responder
-          em quanto tempo?
+      - id: f6
+        texto: "Quem decide se um anúncio pode ir ao ar, e em quanto tempo essa pessoa consegue responder?"
         tipo: texto
         ajuda: >-
           Toda peça precisa do aval de vocês antes de publicar, porque quem responde pelo
-          que foi anunciado é a empresa. Preciso saber quem é e qual o tempo real de
-          resposta, senão a campanha para esperando aprovação.
+          que foi anunciado é a empresa. Sem saber quem é e o tempo real de resposta, a
+          campanha para esperando aprovação.
         pesquisavel: false

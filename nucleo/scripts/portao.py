@@ -48,10 +48,27 @@ def carregar_vertical(caminho: Path) -> dict:
         )
         sys.exit(1)
 
+    # A fórmula de receita é OPCIONAL. O escopo é marketing, não consultoria: pedir
+    # margem, comissão e taxa de aprovação a um cliente de R$ 500/mês é invasivo e não
+    # é necessário para construir campanha.
+    #
+    # Mas a proteção contra desincronização continua valendo: SE houver fórmula, toda
+    # variável dela precisa estar declarada como crítica ou como opcional. Foi a
+    # divergência silenciosa entre fórmula e lista que produziu o bug original.
     receita = vertical["modelo_receita"]
-    if "formula" not in receita:
-        print("ERRO: modelo_receita.formula ausente", file=sys.stderr)
-        sys.exit(1)
+    if "formula" in receita:
+        criticas = set(receita.get("variaveis_criticas", []) or [])
+        opcionais = set(receita.get("variaveis_opcionais", []) or [])
+        orfas = [v for v in variaveis_livres(receita["formula"]) if v not in criticas | opcionais]
+        if orfas:
+            print(
+                "ERRO: variáveis da fórmula não declaradas:\n"
+                + "".join(f"  - {v}\n" for v in orfas)
+                + "  Toda variável da fórmula precisa estar em variaveis_criticas (o portão\n"
+                "  barra sem ela) ou em variaveis_opcionais (bom ter, não bloqueia).",
+                file=sys.stderr,
+            )
+            sys.exit(1)
 
     compliance = Path(caminho).parent / vertical["compliance"]
     if not compliance.exists():
@@ -66,9 +83,13 @@ def carregar_vertical(caminho: Path) -> dict:
 
 
 def exigidas(vertical: dict) -> list[str]:
-    formula = vertical["modelo_receita"]["formula"]
-    extras = vertical["modelo_receita"].get("variaveis_criticas", []) or []
-    return sorted(set(variaveis_livres(formula)) | set(extras))
+    """O que BARRA a síntese. Só o que o trabalho de marketing não faz sem."""
+    return sorted(set(vertical["modelo_receita"].get("variaveis_criticas", []) or []))
+
+
+def desejaveis(vertical: dict) -> list[str]:
+    """Bom ter, não bloqueia. Ausência vira lacuna declarada no dossiê."""
+    return sorted(set(vertical["modelo_receita"].get("variaveis_opcionais", []) or []))
 
 
 def carregar_perguntas(base: Path, vertical_dir: Path, vertical: dict) -> list[dict]:
@@ -129,6 +150,7 @@ def main() -> None:
             {
                 "vertical": vertical["slug"],
                 "exigidas": lista,
+                "desejaveis": desejaveis(vertical),
                 "blocos": [b["id"] for b in blocos],
                 "perguntas_pdf": total,
                 "perguntas_so_call": len(todas) - total,

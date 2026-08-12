@@ -24,7 +24,7 @@
 #   A oferta e mensagem · B persona e segmentação · C diferencial e prova
 #   BA base instalada e recorrência · D objeção · E destino · F produção
 
-versao: 7
+versao: 8
 
 blocos:
   - id: A
@@ -210,11 +210,15 @@ blocos:
         pesquisavel: false
 
       - id: d3
-        texto: "Tem alguma coisa que vocês NÃO podem prometer, mesmo sendo verdade?"
+        texto: >-
+          Tem alguma coisa que o banco ou a seguradora não deixa vocês falarem na
+          divulgação? Já teve algum material que precisou mudar por causa disso?
         tipo: texto
         ajuda: >-
-          Setor regulado tem limite do que pode ir num anúncio. Se vocês já foram orientados
-          sobre isso, me conta. Evita peça reprovada e dor de cabeça depois.
+          Por exemplo, falar de taxa sem colocar o custo total do lado, ou dizer que a
+          aprovação é garantida. Se ninguém nunca falou nada sobre isso pra vocês, é só
+          escrever "nunca ouvi nada" e a gente confere depois. Serve pra eu não escrever um
+          anúncio que vocês vão ter que tirar do ar.
         pesquisavel: false
 
   - id: E

@@ -1,12 +1,12 @@
-# Perguntas específicas de crédito com garantia — escopo MARKETING.
+# Perguntas específicas de crédito com garantia. Escopo MARKETING.
 #
 # O que NÃO perguntamos: comissão, margem, faturamento, taxa de aprovação do
 # banco. É informação de negócio, é invasivo vindo de quem faz marketing, e não
 # é necessário para construir campanha.
 #
-# O que perguntamos: o que ajuda a escolher a mensagem, o público e o momento.
+# Texto de gente. Sem travessão, sem construção equilibrada de robô.
 
-versao: 2
+versao: 3
 
 blocos:
   - id: G
@@ -15,40 +15,37 @@ blocos:
     perguntas:
       - id: g1
         texto: >-
-          Nos empréstimos com garantia que vocês fazem, qual faixa de valor é a mais
-          comum? Uma faixa aproximada basta.
+          Nos empréstimos com garantia que vocês fazem, qual faixa de valor é a mais comum?
+          Uma faixa aproximada já ajuda.
         tipo: texto
         ajuda: >-
-          Não preciso de número exato nem de nada financeiro de vocês. É só para saber com
-          que tipo de pessoa a gente está falando — quem busca R$ 30 mil e quem busca
-          R$ 300 mil são públicos diferentes e pedem anúncios diferentes.
+          Não preciso de número exato nem de nada financeiro de vocês. É só pra saber com
+          que tipo de pessoa a gente está falando. Quem busca 30 mil e quem busca 300 mil
+          são públicos bem diferentes e pedem anúncios diferentes.
         pesquisavel: false
 
       - id: g2
-        texto: >-
-          Do primeiro contato até resolver, quanto tempo costuma levar? Dias, semanas?
+        texto: "Do primeiro contato até resolver, quanto tempo costuma levar? Dias, semanas?"
         tipo: numero
         preenche: dias_ate_liberacao
         ajuda: >-
-          Importa para combinarmos quando faz sentido cobrar resultado. Se o processo leva
-          45 dias, julgar a campanha em 30 é julgar cedo.
+          Importa pra combinarmos quando faz sentido cobrar resultado. Se o processo leva 45
+          dias, julgar a campanha em 30 é julgar cedo demais.
         pesquisavel: false
 
       - id: g3
         texto: "Com quais bancos e parceiros vocês trabalham?"
         tipo: lista
         ajuda: >-
-          Preciso também para o texto do anúncio: material de crédito exige identificar a
+          Preciso também pro texto do anúncio. Material de crédito exige identificar a
           instituição e informar o custo total.
         pesquisavel: false
 
       - id: g4
-        texto: >-
-          Vocês têm as habilitações para anunciar crédito e seguro, e em nome de quem
-          estão?
+        texto: "Vocês têm as habilitações pra anunciar crédito e seguro, e em nome de quem estão?"
         tipo: texto
         ajuda: >-
-          Registro SUSEP para seguro e o vínculo de correspondente para crédito. Algumas
-          plataformas exigem comprovação para liberar anúncio do setor financeiro, e isso
-          é fila — descobrir agora evita travar o lançamento.
+          Registro SUSEP pro seguro e o vínculo de correspondente pro crédito. Algumas
+          plataformas exigem comprovação pra liberar anúncio do setor financeiro, e isso é
+          fila. Descobrir agora evita travar o lançamento.
         pesquisavel: true

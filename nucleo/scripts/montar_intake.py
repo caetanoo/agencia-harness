@@ -52,13 +52,35 @@ footer { margin-top: 9mm; padding-top: 3mm; border-top: .6pt solid #ddd;
          font-size: 8pt; color: #999; }
 """
 
-INTRO = (
-    "Estas perguntas existem para que a estratégia seja construída sobre os números reais "
-    "do seu negócio, e não sobre suposição nossa. <b>Não precisa ser exato</b> — se for "
-    "estimativa, escreva que é estimativa. <b>Um campo em branco é uma resposta melhor "
-    "que um número chutado</b>, porque nós tratamos o que falta como pergunta em aberto e "
-    "não como fato."
-)
+
+
+# Marcas de texto gerado por IA. O cliente sente, mesmo sem saber nomear, e
+# responde no mesmo registro. Travessão é o mais denunciante em português
+# brasileiro informal: gente escreve com vírgula ou ponto.
+SLOP = {
+    "—": "travessão (use vírgula, ponto ou parênteses)",
+    "–": "meia-risca",
+    "não é apenas": "construção 'não é apenas X, é Y'",
+    "não apenas": "construção 'não apenas X, mas Y'",
+    "mais do que nunca": "clichê",
+    "no mundo de hoje": "clichê",
+    "é importante ressaltar": "encheção",
+    "vale ressaltar": "encheção",
+    "em suma": "encheção",
+    "portanto,": "conectivo de redação escolar",
+    "além disso,": "conectivo de redação escolar",
+    "por fim,": "conectivo de redação escolar",
+}
+
+
+def checar_slop(caminho, texto):
+    achados = []
+    baixo = texto.lower()
+    for marca, motivo in SLOP.items():
+        n = baixo.count(marca.lower())
+        if n:
+            achados.append(f"  {caminho.name}: {n}x {marca!r} ({motivo})")
+    return achados
 
 
 def carregar(vertical_dir: Path) -> list[dict]:
@@ -79,10 +101,9 @@ def render_html(blocos, nome, cor, logo) -> str:
     if logo:
         partes.append(f"<img src='{logo}' style='height:11mm;margin-bottom:3mm'>")
     partes += [
-        f"<h1>Diagnóstico inicial — {html.escape(nome)}</h1>",
-        f"<div class='sub'>Levantamento para estruturação de tráfego pago · "
+        f"<h1>{html.escape(nome)}</h1>",
+        f"<div class='sub'>Perguntas para montar a campanha · "
         f"{date.today().strftime('%d/%m/%Y')}</div></header>",
-        f"<div class='intro'>{INTRO}</div>",
     ]
     n = 0
     for bloco in blocos:
@@ -101,18 +122,18 @@ def render_html(blocos, nome, cor, logo) -> str:
                 partes.append("<div class='linha'></div>")
             partes.append("</div>")
     partes.append(
-        "<footer>Um campo em branco vira pergunta em aberto no diagnóstico — nunca um número "
-        "estimado por nós sem aviso.</footer></body></html>"
+        "<footer>Pode pular o que não souber. O que ficar em branco eu trato como ponto em "
+        "aberto e a gente resolve depois.</footer></body></html>"
     )
     return "\n".join(partes)
 
 
 def render_roteiro(blocos, nome) -> str:
     linhas = [
-        f"# Roteiro de call — {nome}", "",
-        "Mesmas perguntas do PDF, em ordem de conversa. As marcadas **[call]** existem só",
-        "aqui: são história ou julgamento, e morrem em formulário.", "",
-        "Grave com o Granola. Não leia como questionário — pergunte e reperguente.", "",
+        f"# Roteiro de call · {nome}", "",
+        "Mesmas perguntas do PDF, em ordem de conversa. As marcadas **[call]** só existem",
+        "aqui, porque são história ou julgamento e morrem em formulário.", "",
+        "Grave com o Granola. Não leia como questionário. Pergunte e reperguente.", "",
     ]
     for bloco in blocos:
         perguntas = bloco.get("perguntas", [])
@@ -123,9 +144,9 @@ def render_roteiro(blocos, nome) -> str:
             marca = " **[call]**" if q.get("so_call") else ""
             if q.get("_fora") and not q.get("so_call"):
                 if q.get("_origem_resposta"):
-                    marca = f" *(você já respondeu em {q['_origem_resposta']} — só confirmar)*"
+                    marca = f" *(já respondeu em {q['_origem_resposta']}, só confirmar)*"
                 else:
-                    marca = " *(a pesquisa já respondeu — só confirmar)*"
+                    marca = " *(a pesquisa já respondeu, só confirmar)*"
             linhas.append(f"- {q['texto']}{marca}")
             if q.get("ajuda"):
                 linhas.append(f"  - _{' '.join(q['ajuda'].split())}_")
@@ -145,18 +166,17 @@ def render_whatsapp(blocos, nome, contexto="") -> str:
     partes = [sep("MENSAGEM 1 · abertura")]
     partes.append(
         (contexto + "\n\n" if contexto else "")
-        + "Preparei um roteiro curto pra eu entender como vocês vendem hoje, "
-        "antes de escrever qualquer anúncio. Assim a campanha sai com a linguagem "
-        "de vocês, e não com a minha suposição.\n\n"
-        "São 20 perguntas, divididas em blocos. *Pode responder por áudio* — "
-        "inclusive é melhor, rende mais que texto. E pode responder um bloco por "
-        "vez, no seu ritmo.\n\n"
+        + "Montei umas perguntas pra eu entender como vocês vendem hoje, antes "
+        "de escrever qualquer anúncio. Assim a campanha sai com a linguagem de "
+        "vocês.\n\n"
+        "São 20, separadas em blocos. *Pode responder por áudio*, que é melhor e "
+        "mais rápido. E pode ir respondendo um bloco por vez, no seu ritmo.\n\n"
         "*Nada aqui é sobre o financeiro de vocês.* Não preciso de faturamento, "
-        "margem nem comissão. É sobre o que vocês vendem, para quem, e por que "
-        "as pessoas escolhem vocês.\n\n"
-        "Se não souber alguma, pula. Pergunta em branco eu trato como ponto em "
-        "aberto e a gente resolve depois — nunca invento resposta.\n\n"
-        "Vou mandar os blocos em seguida."
+        "margem nem comissão. É sobre o que vocês vendem, pra quem, e por que as "
+        "pessoas escolhem vocês.\n\n"
+        "Se não souber alguma, pula tranquilo. O que ficar em branco a gente "
+        "resolve depois.\n\n"
+        "Vou mandando os blocos aqui embaixo."
     )
 
     n = 0
@@ -175,9 +195,9 @@ def render_whatsapp(blocos, nome, contexto="") -> str:
 
     partes.append(sep(f"MENSAGEM {m + 1} · fechamento"))
     partes.append(
-        "É isso. Se preferir, a gente marca 30 minutos e eu faço essas perguntas "
-        "por chamada — em conversa costuma render mais que escrevendo.\n\n"
-        "Qualquer dúvida em alguma pergunta, é só me chamar."
+        "É isso. Se preferir, a gente marca 30 minutinhos e eu faço essas "
+        "perguntas por chamada. Conversando costuma render bem mais.\n\n"
+        "Qualquer dúvida em alguma pergunta é só me chamar."
     )
     return "\n".join(partes) + "\n"
 
@@ -252,6 +272,14 @@ def main() -> None:
     (saida / "intake.html").write_text(render_html(blocos, args.nome, cor, logo), encoding="utf-8")
     (saida / "roteiro-call.md").write_text(render_roteiro(blocos, args.nome), encoding="utf-8")
     (saida / "whatsapp.txt").write_text(render_whatsapp(blocos, args.nome, args.contexto), encoding="utf-8")
+
+    slop = []
+    for arq in ("intake.html", "roteiro-call.md", "whatsapp.txt"):
+        slop += checar_slop(saida / arq, (saida / arq).read_text(encoding="utf-8"))
+    if slop:
+        print("TEXTO COM CARA DE IA. Corrija antes de mandar ao cliente:\n"
+              + "\n".join(slop), file=sys.stderr)
+        sys.exit(1)
 
     pdf_ok = False
     if Path(CHROME).exists():

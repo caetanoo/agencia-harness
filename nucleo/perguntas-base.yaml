@@ -1,31 +1,30 @@
-# Blocos universais do intake — valem para qualquer vertical.
+# Blocos universais do intake. Valem para qualquer vertical.
 #
 # ESCOPO: MARKETING. Não somos consultoria de negócio. Não perguntamos margem,
-# comissão, faturamento nem taxa de aprovação — é invasivo e não é necessário
-# para construir campanha. Se o cliente contar por conta própria, ótimo; pedir,
+# comissão, faturamento nem taxa de aprovação. É invasivo e não é necessário
+# para construir campanha. Se o cliente contar por conta própria, ótimo. Pedir,
 # não pedimos.
 #
-# TRÊS REGRAS DE REDAÇÃO:
+# QUATRO REGRAS DE REDAÇÃO:
 #
 # 1. ZERO JARGÃO NOSSO. Ele não sabe o que é pixel, ICP, funil ou CPL. Pergunte
 #    pela experiência dele, não pelo nosso artefato.
 #
-# 2. DO SIMPLES AO PROFUNDO. Começa fácil ("o que vocês fazem?"), aquece, e só
-#    então pede o que exige pensar. Formulário que abre com pergunta difícil é
-#    formulário abandonado na primeira linha.
+# 2. DO SIMPLES AO PROFUNDO. Começa fácil, aquece, e só então pede o que exige
+#    pensar. Formulário que abre com pergunta difícil é formulário abandonado.
 #
 # 3. PERGUNTA RASA GERA RESPOSTA RASA. "Qual seu público-alvo?" devolve "todo
-#    mundo que precisa". Peça instância concreta ("os três últimos que
-#    fecharam"), gatilho ("o que aconteceu antes de te procurarem") e caso de
-#    falha ("a última vez que não deu certo") — é aí que está o que ninguém
-#    conta espontaneamente.
+#    mundo que precisa". Peça instância concreta, gatilho e caso de falha.
 #
-# Cada bloco existe para alimentar uma peça do trabalho:
-#   A → oferta e mensagem     B → persona e segmentação
-#   C → diferencial e prova   D → objeção e roteiro
-#   E → destino do anúncio    F → produção e aprovação
+# 4. TEXTO DE GENTE. Nada de travessão, nada de "não é X, é Y", nada de frase
+#    equilibrada de três partes. Escreva como você falaria no WhatsApp. Se
+#    parecer texto de robô, o cliente sente e responde igual.
+#
+# Cada bloco alimenta uma peça do trabalho:
+#   A oferta e mensagem · B persona e segmentação · C diferencial e prova
+#   D objeção e roteiro · E destino do anúncio · F produção e aprovação
 
-versao: 3
+versao: 4
 
 blocos:
   - id: A
@@ -47,16 +46,16 @@ blocos:
         texto: "Desses, qual você quer que apareça primeiro no anúncio? E por que esse?"
         tipo: texto
         ajuda: >-
-          Anunciar tudo de uma vez é o erro mais caro do começo: cada serviço fala com uma
-          pessoa diferente. Começar por um e acertar rende mais que espalhar.
+          Anunciar tudo de uma vez é o erro mais caro do começo. Cada serviço fala com uma
+          pessoa diferente. Começar por um e acertar rende mais do que espalhar.
         pesquisavel: false
 
       - id: a4
         texto: "Qual problema a pessoa está tentando resolver quando procura esse serviço?"
         tipo: texto
         ajuda: >-
-          O problema dela, na linguagem dela — não o nome do produto. É isso que vai virar
-          a primeira linha do anúncio.
+          O problema dela, na linguagem dela. Não o nome do produto. É isso que vira a
+          primeira linha do anúncio.
         pesquisavel: false
 
   - id: B
@@ -68,33 +67,33 @@ blocos:
           Pense nos três últimos clientes que fecharam. Quem eram? Idade aproximada, o que
           fazem da vida, onde moram.
         tipo: texto
-        ajuda: "Pessoas reais que fecharam, não o cliente ideal imaginado."
+        ajuda: "Pessoas de verdade que fecharam, não o cliente ideal imaginado."
         pesquisavel: false
 
       - id: b2
         texto: "O que estava acontecendo na vida de cada um deles que fez procurarem vocês naquele momento?"
         tipo: texto
         ajuda: >-
-          Esta é a pergunta mais importante do formulário inteiro. Ninguém acorda querendo
-          contratar — acontece alguma coisa antes. É esse momento que o anúncio precisa
-          alcançar, e é o que separa campanha que funciona de campanha que só aparece.
+          Essa é a pergunta mais importante daqui. Ninguém acorda querendo contratar, sempre
+          acontece alguma coisa antes. É esse momento que o anúncio precisa alcançar, e é o
+          que faz a diferença entre campanha que vende e campanha que só aparece.
         pesquisavel: false
 
       - id: b3
         texto: >-
-          Descreva quem vocês NÃO conseguem atender: aquele perfil que procura e nunca dá
+          Descreva quem vocês NÃO conseguem atender. Aquele perfil que procura e nunca dá
           certo.
         tipo: texto
         ajuda: >-
-          Serve para excluir esse público do anúncio. Quem chega e não dá para atender
-          custa exatamente o mesmo que quem fecha, e nos primeiros meses costuma ser a
-          maior parte do gasto.
+          Serve para excluir esse público do anúncio. Quem chega e não dá para atender custa
+          exatamente o mesmo que quem fecha, e nos primeiros meses costuma ser a maior parte
+          do gasto.
         pesquisavel: false
 
       - id: b4
-        texto: "Em quais cidades vocês atendem? E existe alguém de vocês em cada uma?"
+        texto: "Em quais cidades vocês atendem? E tem alguém de vocês em cada uma?"
         tipo: texto
-        ajuda: "Se há parceiro local, diga quem é e como a pessoa chega até ele — isso muda para onde o anúncio manda."
+        ajuda: "Se tiver parceiro local, me diz quem é e como a pessoa chega até ele. Isso muda para onde o anúncio manda."
         pesquisavel: false
 
   - id: C
@@ -104,15 +103,15 @@ blocos:
       - id: c1
         texto: "Quando alguém escolhe vocês em vez de outro, o que costuma pesar na decisão?"
         tipo: texto
-        ajuda: "Se já perguntaram a algum cliente, conte o que ele respondeu — vale mais que a sua leitura."
+        ajuda: "Se você já perguntou isso pra algum cliente, me conta o que ele respondeu. Vale mais do que a sua leitura."
         pesquisavel: false
 
       - id: c2
         texto: "O que vocês fazem que os concorrentes daí não fazem, ou fazem pior?"
         tipo: texto
         ajuda: >-
-          Vale coisa pequena e concreta: atender no sábado, resolver sem o cliente sair de
-          casa, conhecer a pessoa pelo nome. Diferencial genérico não vira anúncio.
+          Vale coisa pequena e concreta. Atender no sábado, resolver sem a pessoa sair de
+          casa, conhecer o cliente pelo nome. Diferencial genérico não vira anúncio.
         pesquisavel: false
 
       - id: c3
@@ -129,7 +128,7 @@ blocos:
         pesquisavel: true
 
       - id: c5
-        texto: "Conte a história do cliente que vocês mais se orgulham de ter atendido."
+        texto: "Me conta a história do cliente que vocês mais se orgulham de ter atendido."
         tipo: texto
         ajuda: "É de onde saem os melhores anúncios."
         pesquisavel: false
@@ -146,16 +145,16 @@ blocos:
         tipo: texto
         ajuda: >-
           A frase dela, do jeito que ela fala. Anúncio bom responde a objeção antes de ela
-          ser dita — e saber onde a pessoa some diz se o problema é o anúncio ou o que vem
-          depois dele.
+          ser dita. E saber onde a pessoa some ajuda a entender se o problema está no
+          anúncio ou no que vem depois dele.
         pesquisavel: false
 
       - id: d3
         texto: "Tem alguma coisa que vocês NÃO podem prometer, mesmo sendo verdade?"
         tipo: texto
         ajuda: >-
-          Setor regulado tem limite do que pode ir num anúncio. Se vocês já foram
-          orientados sobre isso, me conte — evita peça reprovada e dor de cabeça.
+          Setor regulado tem limite do que pode ir num anúncio. Se vocês já foram orientados
+          sobre isso, me conta. Evita peça reprovada e dor de cabeça depois.
         pesquisavel: false
 
   - id: E
@@ -170,25 +169,25 @@ blocos:
 
       - id: e2
         texto: >-
-          Se alguém manda mensagem às 19h de uma terça, quando recebe resposta? E num
-          sábado de manhã?
+          Se alguém manda mensagem às 19h de uma terça, quando essa pessoa recebe resposta?
+          E num sábado de manhã?
         tipo: numero
         preenche: tempo_resposta_minutos
         ajuda: >-
-          Pergunto assim porque "a gente responde rápido" não dá para usar. Quem vem de
+          Pergunto assim porque "a gente responde rápido" não dá pra usar. Quem vem de
           anúncio decide nos primeiros minutos e some depois.
         pesquisavel: false
 
       - id: e3
         texto: >-
-          Se amanhã chegassem 15 pessoas interessadas num dia só, o que aconteceria?
-          Quantas vocês conseguiriam atender bem?
+          Se amanhã chegassem 15 pessoas interessadas num dia só, o que aconteceria? Quantas
+          vocês conseguiriam atender bem?
         tipo: numero
         preenche: capacidade_atendimento
         ajuda: >-
-          Sem heroísmo — o número que dá para sustentar toda semana, com a equipe de hoje.
-          É o que define quanto podemos gastar por dia: passar disso gera contato que
-          ninguém responde, e ele custa o mesmo que o que fecha.
+          Sem heroísmo. É o número que dá pra sustentar toda semana, com a equipe de hoje.
+          Esse número define quanto a gente pode gastar por dia. Passar dele gera contato
+          que ninguém responde, e ele custa o mesmo que o que fecha.
         pesquisavel: false
 
   - id: F
@@ -197,26 +196,26 @@ blocos:
     perguntas:
       - id: f1
         texto: >-
-          Alguém já rodou anúncio pago no Instagram ou Facebook para vocês? Quem foi,
-          quando, e vocês ainda falam com essa pessoa?
+          Alguém já rodou anúncio pago no Instagram ou Facebook para vocês? Quem foi, quando,
+          e vocês ainda falam com essa pessoa?
         tipo: texto
         ajuda: >-
-          Se já rodou, existe uma conta antiga em algum lugar e recuperá-la poupa semanas.
-          Se a pessoa sumiu, isso também é importante saber.
+          Se já rodou, tem uma conta antiga em algum lugar e recuperar ela poupa semanas. Se
+          a pessoa sumiu, isso também é importante saber.
         pesquisavel: false
 
       - id: f2
         texto: "Quem tem a senha do Instagram e do Facebook hoje? É conta da empresa ou perfil pessoal de alguém?"
         tipo: texto
         ajuda: >-
-          Não me mande senha. Só preciso saber em nome de quem está — o acesso certo é por
-          convite, e se estiver no perfil de alguém que saiu, resolver leva dias.
+          Não me manda senha. Só preciso saber em nome de quem está. O acesso certo é por
+          convite, e se estiver no perfil de alguém que saiu, resolver isso leva dias.
         pesquisavel: false
 
       - id: f3
         texto: "Vocês têm site? Quem consegue mexer nele?"
         tipo: texto
-        ajuda: "Se não têm, também é resposta — muda o plano e o prazo."
+        ajuda: "Se não têm, também é resposta. Muda o plano e o prazo."
         pesquisavel: true
 
       - id: f4
@@ -227,7 +226,7 @@ blocos:
       - id: f5
         texto: "Onde ficam o logo, as fotos e os materiais que vocês já usaram?"
         tipo: texto
-        ajuda: "Arquivo aberto se possível; PNG mandado no WhatsApp serve para começar."
+        ajuda: "Arquivo aberto se tiver. PNG mandado no WhatsApp serve pra começar."
         pesquisavel: false
         so_call: true
 
@@ -235,7 +234,7 @@ blocos:
         texto: "Quem decide se um anúncio pode ir ao ar, e em quanto tempo essa pessoa consegue responder?"
         tipo: texto
         ajuda: >-
-          Toda peça precisa do aval de vocês antes de publicar, porque quem responde pelo
-          que foi anunciado é a empresa. Sem saber quem é e o tempo real de resposta, a
-          campanha para esperando aprovação.
+          Toda peça precisa do aval de vocês antes de publicar, porque quem responde pelo que
+          foi anunciado é a empresa. Sem saber quem é e o tempo real de resposta, a campanha
+          para esperando aprovação.
         pesquisavel: false

@@ -133,26 +133,53 @@ def render_roteiro(blocos, nome) -> str:
     return "\n".join(linhas)
 
 
-def render_whatsapp(blocos, nome) -> str:
-    linhas = [
-        f"Oi! Para montar a estratégia da {nome} em cima dos números reais de vocês "
-        "(e não de suposição minha), preciso destas respostas.",
-        "",
-        "Pode responder por áudio, na ordem que quiser, e pular o que não souber — "
-        "campo em branco eu trato como pergunta em aberto, nunca como chute.",
-        "",
-    ]
+def render_whatsapp(blocos, nome, contexto="") -> str:
+    """WhatsApp não é PDF. Bloco único de 20 perguntas não é respondido — é ignorado.
+
+    Sai fatiado: uma mensagem por bloco, com separador explícito, para o Caetano
+    copiar e colar uma de cada vez e o cliente responder em pedaços.
+    """
+    def sep(titulo):
+        return f"\n{'─' * 12} {titulo} {'─' * 12}\n"
+
+    partes = [sep("MENSAGEM 1 · abertura")]
+    partes.append(
+        (contexto + "\n\n" if contexto else "")
+        + "Preparei um roteiro curto pra eu entender como vocês vendem hoje, "
+        "antes de escrever qualquer anúncio. Assim a campanha sai com a linguagem "
+        "de vocês, e não com a minha suposição.\n\n"
+        "São 20 perguntas, divididas em blocos. *Pode responder por áudio* — "
+        "inclusive é melhor, rende mais que texto. E pode responder um bloco por "
+        "vez, no seu ritmo.\n\n"
+        "*Nada aqui é sobre o financeiro de vocês.* Não preciso de faturamento, "
+        "margem nem comissão. É sobre o que vocês vendem, para quem, e por que "
+        "as pessoas escolhem vocês.\n\n"
+        "Se não souber alguma, pula. Pergunta em branco eu trato como ponto em "
+        "aberto e a gente resolve depois — nunca invento resposta.\n\n"
+        "Vou mandar os blocos em seguida."
+    )
+
     n = 0
+    m = 1
     for bloco in blocos:
         perguntas = [q for q in bloco.get("perguntas", []) if not q.get("_fora")]
         if not perguntas:
             continue
-        linhas.append(f"*{bloco['titulo']}*")
+        m += 1
+        partes.append(sep(f"MENSAGEM {m} · {bloco['titulo']}"))
+        linhas = [f"*{bloco['titulo']}*", ""]
         for q in perguntas:
             n += 1
-            linhas.append(f"{n}. {q['texto']}")
-        linhas.append("")
-    return "\n".join(linhas)
+            linhas.append(f"{n}. {' '.join(q['texto'].split())}")
+        partes.append("\n".join(linhas))
+
+    partes.append(sep(f"MENSAGEM {m + 1} · fechamento"))
+    partes.append(
+        "É isso. Se preferir, a gente marca 30 minutos e eu faço essas perguntas "
+        "por chamada — em conversa costuma render mais que escrevendo.\n\n"
+        "Qualquer dúvida em alguma pergunta, é só me chamar."
+    )
+    return "\n".join(partes) + "\n"
 
 
 def main() -> None:
@@ -165,6 +192,7 @@ def main() -> None:
     p.add_argument("--fonte-cliente", default="", help="de onde veio (ex.: transcricao-reuniao-2026-08-11)")
     p.add_argument("--marca", type=Path)
     p.add_argument("--teto", type=int, default=20)
+    p.add_argument("--contexto", default="", help="primeira linha da abertura, referenciando o combinado")
     args = p.parse_args()
 
     respondidas = {x.strip() for x in args.respondidas.split(",") if x.strip()}
@@ -223,7 +251,7 @@ def main() -> None:
     saida.mkdir(parents=True, exist_ok=True)
     (saida / "intake.html").write_text(render_html(blocos, args.nome, cor, logo), encoding="utf-8")
     (saida / "roteiro-call.md").write_text(render_roteiro(blocos, args.nome), encoding="utf-8")
-    (saida / "whatsapp.txt").write_text(render_whatsapp(blocos, args.nome), encoding="utf-8")
+    (saida / "whatsapp.txt").write_text(render_whatsapp(blocos, args.nome, args.contexto), encoding="utf-8")
 
     pdf_ok = False
     if Path(CHROME).exists():

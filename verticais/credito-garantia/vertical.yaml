@@ -1,0 +1,36 @@
+slug: credito-garantia
+nome: Crédito com garantia e correspondente bancário
+
+# Home Equity, Auto Equity, financiamento imobiliário e de veículo, crédito
+# empresarial. Comissão sobre o VALOR LIBERADO, uma vez — não há renovação.
+#
+# É por isso que esta vertical existe separada de `seguros`: lá a receita é
+# comissão recorrente sobre prêmio, e a fórmula carrega taxa de renovação e
+# horizonte de permanência. Aqui esses termos não existem, e exigi-los travaria
+# o intake esperando uma resposta que o cliente não teria como dar.
+
+modelo_receita:
+  # taxa_aprovacao é o termo que só existe nesta vertical e muda tudo: o banco
+  # reprova parte dos pedidos. Lead pago, atendido e reprovado custa igual e não
+  # gera receita. Sem esta variável, todo CPL alvo sai otimista.
+  formula: "valor_medio_credito * pct_comissao * taxa_aprovacao"
+
+  variaveis_criticas:
+    - capacidade_atendimento
+
+  unidade: BRL_por_operacao
+
+campos_extras:
+  - dias_ate_liberacao
+  - taxa_fechamento
+  - tempo_resposta_minutos
+  - operacoes_mes
+
+compliance: compliance.md
+
+conhecimento:
+  - conhecimento/credito-garantia-br.md
+
+benchmarks: {}
+
+blocos_intake: perguntas.yaml

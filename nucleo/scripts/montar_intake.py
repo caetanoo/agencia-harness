@@ -122,7 +122,10 @@ def render_roteiro(blocos, nome) -> str:
         for q in perguntas:
             marca = " **[call]**" if q.get("so_call") else ""
             if q.get("_fora") and not q.get("so_call"):
-                marca = " *(a pesquisa já respondeu — só confirmar)*"
+                if q.get("_origem_resposta"):
+                    marca = f" *(você já respondeu em {q['_origem_resposta']} — só confirmar)*"
+                else:
+                    marca = " *(a pesquisa já respondeu — só confirmar)*"
             linhas.append(f"- {q['texto']}{marca}")
             if q.get("ajuda"):
                 linhas.append(f"  - _{' '.join(q['ajuda'].split())}_")
@@ -157,28 +160,50 @@ def main() -> None:
     p.add_argument("--vertical", required=True, type=Path)
     p.add_argument("--cliente", required=True, type=Path)
     p.add_argument("--nome", required=True)
-    p.add_argument("--respondidas", default="", help="ids já respondidos pela pesquisa, separados por vírgula")
+    p.add_argument("--respondidas", default="", help="ids respondidos pela PESQUISA de mercado")
+    p.add_argument("--respondidas-cliente", default="", help="ids que o PRÓPRIO cliente já respondeu")
+    p.add_argument("--fonte-cliente", default="", help="de onde veio (ex.: transcricao-reuniao-2026-08-11)")
     p.add_argument("--marca", type=Path)
     p.add_argument("--teto", type=int, default=20)
     args = p.parse_args()
 
     respondidas = {x.strip() for x in args.respondidas.split(",") if x.strip()}
+    pelo_cliente = {x.strip() for x in args.respondidas_cliente.split(",") if x.strip()}
     blocos = carregar(args.vertical)
 
-    fora_por_pesquisa = []
+    # Duas fontes, dois regimes — e a distinção importa:
+    #
+    # --respondidas          pesquisa de MERCADO. Nunca pode responder por número do
+    #                        negócio do cliente. Só corta pergunta `pesquisavel: true`.
+    # --respondidas-cliente  o PRÓPRIO cliente já disse, em reunião ou mensagem. Pode
+    #                        cortar qualquer pergunta, inclusive número — é a mesma fonte
+    #                        que o formulário teria. Exige registrar a origem.
+    fora_por_pesquisa, fora_pelo_cliente = [], []
     for bloco in blocos:
         for q in bloco.get("perguntas", []):
             if q.get("so_call"):
                 q["_fora"] = True
+            elif q["id"] in pelo_cliente:
+                q["_fora"] = True
+                q["_origem_resposta"] = args.fonte_cliente or "cliente (fonte não informada)"
+                fora_pelo_cliente.append(q["id"])
             elif q["id"] in respondidas:
                 if not q.get("pesquisavel"):
                     sys.exit(
-                        f"ERRO: '{q['id']}' foi marcada como respondida pela pesquisa, mas tem "
-                        "pesquisavel: false.\n  Número do negócio do cliente não vem de pesquisa "
-                        "de mercado — vem do cliente."
+                        f"ERRO: '{q['id']}' foi marcada como respondida pela PESQUISA, mas tem "
+                        "pesquisavel: false.\n"
+                        "  Número do negócio do cliente não vem de pesquisa de mercado.\n"
+                        "  Se foi o próprio cliente que disse, use --respondidas-cliente."
                     )
                 q["_fora"] = True
                 fora_por_pesquisa.append(q["id"])
+
+    if fora_pelo_cliente and not args.fonte_cliente:
+        sys.exit(
+            "ERRO: --respondidas-cliente exige --fonte-cliente.\n"
+            "  Sem registrar de onde veio, a resposta vira dado órfão e o dossiê não\n"
+            "  consegue marcar a origem depois."
+        )
 
     no_pdf = sum(1 for b in blocos for q in b.get("perguntas", []) if not q.get("_fora"))
     if no_pdf > args.teto:
@@ -213,6 +238,8 @@ def main() -> None:
         "perguntas_pdf": no_pdf,
         "so_call": sum(1 for b in blocos for q in b.get("perguntas", []) if q.get("so_call")),
         "cortadas_pela_pesquisa": fora_por_pesquisa,
+        "cortadas_pelo_cliente": fora_pelo_cliente,
+        "fonte_cliente": args.fonte_cliente or None,
         "pdf": str(saida / "intake.pdf") if pdf_ok else None,
         "html": str(saida / "intake.html"),
         "marca_ausente": marca_ausente,

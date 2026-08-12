@@ -1,113 +1,178 @@
 # Blocos universais do intake — valem para qualquer vertical.
 #
-# O que é específico de segmento (números do negócio e oferta) vive em
-# verticais/<slug>/perguntas.yaml, porque é ali que o vocabulário muda.
+# DUAS REGRAS DE REDAÇÃO, e elas não são estilo:
 #
-# Campos de cada pergunta:
-#   id          identificador estável; usado como `fonte` na extração
-#   texto       o que vai no PDF
-#   tipo        numero | texto | lista | escolha
-#   preenche    variável de economics.json que esta resposta alimenta (opcional)
-#   ajuda       exemplo ou esclarecimento, impresso menor sob a pergunta
-#   pesquisavel se true, a pesquisa de desk pode responder e a pergunta pode SAIR do PDF
+# 1. ZERO JARGÃO NOSSO. O dono do negócio não sabe o que é pixel, Business
+#    Manager, CAC ou funil. Pergunte pela EXPERIÊNCIA dele, não pelo artefato
+#    técnico. "Alguém já rodou anúncio pra vocês?" extrai a mesma informação que
+#    "existe Business Manager?" — e é respondível.
 #
-# Teto de 20 perguntas no PDF final, somando núcleo + vertical. É teto, não meta:
-# pergunta já respondida com confiança pela pesquisa sai. Formulário curto é
-# formulário respondido.
+# 2. PERGUNTA RASA GERA RESPOSTA RASA. "Quem é seu cliente ideal?" devolve
+#    "todo mundo que precisa". Pergunte por INSTÂNCIA CONCRETA ("os três
+#    últimos que fecharam"), por GATILHO ("o que fez procurar naquele dia") e
+#    pelo CASO DE FALHA ("a última vez que não deu certo"). O caso de falha é
+#    onde mora a informação que ninguém oferece espontaneamente.
+#
+# Campos: id · texto · tipo · preenche · ajuda · pesquisavel · so_call
 
-versao: 1
+versao: 2
 
 blocos:
   - id: C
-    titulo: Cliente e histórico
+    titulo: Quem compra de vocês
     ordem: 3
     perguntas:
       - id: c1
-        texto: "Descreva o cliente que mais compra de vocês hoje. Idade, o que faz, o que o preocupa."
+        texto: >-
+          Pense nos três últimos clientes que fecharam com vocês. O que eles tinham em
+          comum, e o que estava acontecendo na vida de cada um que fez procurarem vocês
+          naquele momento?
         tipo: texto
-        ajuda: "Pense em três clientes reais que fecharam nos últimos meses, não no cliente ideal."
+        ajuda: >-
+          O momento importa mais que o perfil. Ninguém acorda querendo um produto
+          financeiro — acontece alguma coisa antes. É esse gatilho que a gente consegue
+          alcançar no anúncio.
         pesquisavel: false
 
       - id: c2
-        texto: "De onde vêm os clientes hoje? Indicação, tráfego, parceria, carteira antiga?"
+        texto: "Como essas três pessoas chegaram até vocês? Indicação, alguém da equipe foi atrás, já eram clientes?"
         tipo: texto
-        ajuda: "Se der, uma proporção aproximada de cada origem."
+        ajuda: "Se der, diga a proporção aproximada de cada caminho no total."
         pesquisavel: false
 
       - id: c3
-        texto: "Qual a objeção que mais aparece e faz a venda não fechar?"
+        texto: >-
+          Quando alguém pede uma proposta e depois some, o que costuma estar por trás?
+          E em que momento isso acontece?
         tipo: texto
-        ajuda: "A frase que o cliente fala, do jeito que ele fala."
+        ajuda: >-
+          Não é a objeção que ele fala — é a que ele não fala. Se você já perguntou a
+          alguém que sumiu, conte o que ele respondeu.
         pesquisavel: false
 
       - id: c4
-        texto: "Conte o caso do seu melhor cliente. Como chegou, por que fechou, quanto tempo ficou."
+        texto: >-
+          Qual foi a última vez que alguém procurou vocês e não deu certo? O que vocês
+          não conseguiram resolver?
         tipo: texto
-        ajuda: "Um caso concreto vale mais que uma descrição de perfil."
+        ajuda: >-
+          Serve para não gastarmos dinheiro atraindo gente que vocês vão precisar recusar.
+          Quem chega e não dá para atender custa o mesmo que quem fecha.
         pesquisavel: false
-        so_call: true   # história: morre em formulário, rende em conversa
+
+      - id: c5
+        texto: "Em quais cidades vocês atendem hoje? Tem alguém de vocês em cada uma, ou é tudo daí?"
+        tipo: texto
+        ajuda: >-
+          Se existe parceiro local, diga quem é e como o cliente chega até ele. Isso muda
+          para onde o anúncio manda a pessoa.
+        pesquisavel: false
+
+      - id: c6
+        texto: "Conte a história do seu melhor cliente: como chegou, por que fechou, e o que vocês fizeram que ele não esperava."
+        tipo: texto
+        pesquisavel: false
+        so_call: true
 
   - id: D
-    titulo: Operação comercial
+    titulo: Como vocês atendem quem chega
     ordem: 4
     perguntas:
       - id: d1
-        texto: "Quem atende um pedido de cotação que chega hoje? Nome e função."
+        texto: "Quando chega um pedido novo hoje, quem é a primeira pessoa que responde? E se ela estiver ocupada?"
         tipo: texto
         pesquisavel: false
 
       - id: d2
-        texto: "No limite, quantas cotações novas a equipe consegue atender por dia?"
+        texto: >-
+          Se amanhã chegassem 15 pedidos novos num dia só, o que aconteceria? Quantos
+          vocês conseguiriam atender bem de verdade?
         tipo: numero
         preenche: capacidade_atendimento
         ajuda: >-
-          Sem heroísmo: o número que dá para sustentar toda semana, com a equipe atual.
-          Este número define o teto de verba — anunciar acima dele gera lead que ninguém
-          atende, e lead não atendido custa igual e não vende.
+          Sem heroísmo — o número que dá para sustentar toda semana, com a equipe de hoje.
+          Este é o dado que define quanto a gente pode gastar em anúncio: passar disso
+          gera contato que ninguém responde, e contato não respondido custa o mesmo que
+          o que fecha.
         pesquisavel: false
 
       - id: d3
-        texto: "Em quanto tempo, na média real, vocês respondem um contato novo?"
+        texto: >-
+          Se alguém manda mensagem no WhatsApp às 19h de uma terça, quando essa pessoa
+          recebe resposta? E num sábado de manhã?
         tipo: numero
         preenche: tempo_resposta_minutos
-        ajuda: "Em minutos. A média real, não a meta. Inclui fim de semana e horário de almoço?"
+        ajuda: >-
+          Pergunto assim porque "a gente responde rápido" não dá para usar. Quem chega por
+          anúncio decide nos primeiros minutos, e some depois.
         pesquisavel: false
 
       - id: d4
-        texto: "Por onde o atendimento acontece, e onde a cotação em aberto fica registrada?"
+        texto: "Por onde a conversa acontece, e onde fica anotado quem está esperando retorno?"
         tipo: texto
         ajuda: >-
-          WhatsApp, telefone, presencial? Se for WhatsApp, número comercial ou pessoal?
-          E o acompanhamento é em CRM, planilha ou na cabeça? Planilha é resposta válida —
-          só precisamos saber onde o lead vai parar.
+          WhatsApp, telefone, presencial? Se WhatsApp, é um número da empresa ou o celular
+          pessoal de alguém? E o acompanhamento é em sistema, planilha ou na memória?
+          Planilha é resposta válida — só preciso saber onde o contato vai parar.
+        pesquisavel: false
+
+      - id: d5
+        texto: "Quando o cliente desiste no meio do processo, em que etapa isso costuma acontecer?"
+        tipo: texto
+        ajuda: >-
+          Na proposta, na papelada, esperando o banco? Cada etapa dessas pede um remédio
+          diferente, e nenhum deles é anúncio.
         pesquisavel: false
 
   - id: E
-    titulo: Acessos e ativos
+    titulo: O que vocês já têm
     ordem: 5
     perguntas:
       - id: e1
-        texto: "Site ou página de captura: existe? Qual o endereço e quem consegue editar?"
-        tipo: texto
-        ajuda: "Se não existe, também é resposta — muda o plano."
-        pesquisavel: true
-
-      - id: e2
-        texto: "Quais redes sociais estão ativas e quem publica nelas?"
-        tipo: texto
-        pesquisavel: true
-
-      - id: e3
-        texto: "Já existe Business Manager, conta de anúncio ou pixel instalado? Em nome de quem?"
+        texto: >-
+          Alguém já rodou anúncio pago no Instagram ou no Facebook para vocês? Quem foi,
+          quando, e vocês ainda falam com essa pessoa?
         tipo: texto
         ajuda: >-
-          Importante saber o titular. Se estiver no perfil pessoal de alguém que saiu, ou
-          numa conta criada por terceiro, resolver isso leva dias e trava o lançamento.
-          Não envie senha — o acesso correto é por convite de parceiro.
+          Se já rodou, existe uma conta de anúncio antiga em algum lugar — e recuperá-la
+          poupa semanas. Se a pessoa sumiu, também é resposta importante.
         pesquisavel: false
 
-      - id: e4
-        texto: "Existe logo, manual de marca ou material publicitário já aprovado?"
+      - id: e2
+        texto: >-
+          Quem tem a senha do Instagram e do Facebook hoje? É uma conta da empresa ou o
+          perfil pessoal de alguém?
         tipo: texto
-        ajuda: "Arquivo aberto se possível. PNG de WhatsApp serve para começar."
+        ajuda: >-
+          Não me mande senha. Só preciso saber em nome de quem está, porque o acesso
+          correto é por convite — e se estiver no perfil de alguém que saiu da empresa,
+          resolver isso leva dias e trava o começo.
+        pesquisavel: false
+
+      - id: e3
+        texto: "Vocês têm site? Se têm, quem consegue mexer nele hoje?"
+        tipo: texto
+        ajuda: "Se não têm, também é resposta — muda o plano e o prazo."
+        pesquisavel: true
+
+      - id: e4
+        texto: "Quem publica nas redes hoje, e com que frequência?"
+        tipo: texto
+        pesquisavel: true
+
+      - id: e5
+        texto: "Onde ficam guardados o logo, as fotos e os materiais que vocês já usaram?"
+        tipo: texto
+        ajuda: "Arquivo aberto se possível; PNG mandado no WhatsApp serve para começar."
+        pesquisavel: false
+
+      - id: e6
+        texto: >-
+          Quem vai decidir se um anúncio pode ir ao ar, e essa pessoa consegue responder
+          em quanto tempo?
+        tipo: texto
+        ajuda: >-
+          Toda peça precisa do aval de vocês antes de publicar, porque quem responde pelo
+          que foi anunciado é a empresa. Preciso saber quem é e qual o tempo real de
+          resposta, senão a campanha para esperando aprovação.
         pesquisavel: false

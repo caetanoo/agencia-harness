@@ -24,7 +24,7 @@
 #   A oferta e mensagem · B persona e segmentação · C diferencial e prova
 #   BA base instalada e recorrência · D objeção · E destino · F produção
 
-versao: 5
+versao: 6
 
 blocos:
   - id: A
@@ -218,7 +218,7 @@ blocos:
         pesquisavel: false
 
   - id: E
-    titulo: Como a pessoa fala com vocês
+    titulo: Como vocês atendem quem chega
     ordem: 6
     perguntas:
       - id: e1
@@ -256,6 +256,38 @@ blocos:
           Sem heroísmo. É o número que dá pra sustentar toda semana, com a equipe de hoje.
           Esse número define quanto a gente pode gastar por dia. Passar dele gera contato
           que ninguém responde, e ele custa o mesmo que o que fecha.
+        pesquisavel: false
+
+      - id: e4
+        texto: >-
+          O WhatsApp de vocês é o Business ou o normal? Tem mensagem automática de saudação,
+          respostas rápidas, etiqueta pra marcar quem está esperando?
+        tipo: texto
+        ajuda: >-
+          Não precisa ter nada disso ainda, é só pra eu saber de onde a gente parte. Se for
+          o normal, vale trocar antes de começar, porque no Business dá pra organizar quem
+          chegou e não deixar ninguém no vácuo.
+        pesquisavel: false
+
+      - id: e5
+        texto: >-
+          Quando a pessoa pergunta e depois não responde, vocês voltam a chamar? Quantas
+          vezes e de quanto em quanto tempo?
+        tipo: texto
+        ajuda: >-
+          Essa é a pergunta que mais mexe em resultado do formulário inteiro. A maior parte
+          das vendas perdidas não é por causa do anúncio nem do preço, é porque ninguém
+          voltou a chamar. Quem chega por anúncio some fácil e volta se for chamado.
+        pesquisavel: false
+
+      - id: e6
+        texto: >-
+          Tem um jeito combinado de atender, ou cada um faz do seu jeito? E o que vocês
+          precisam saber da pessoa pra conseguir dar uma resposta útil?
+        tipo: texto
+        ajuda: >-
+          Se cada um atende de um jeito, o resultado muda conforme quem pegou a conversa, e
+          fica impossível saber se o problema foi o anúncio ou o atendimento.
         pesquisavel: false
 
   - id: F

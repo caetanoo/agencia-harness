@@ -47,6 +47,16 @@ h2 .n { color: %(cor)s; font-weight: 700; }
 .q { margin-bottom: 5mm; page-break-inside: avoid; }
 .q .txt { font-weight: 600; margin: 0 0 1mm; }
 .q .aj { font-size: 8.5pt; color: #777; margin: 0 0 2mm; font-weight: 400; }
+.passos { page-break-before: always; }
+.passos h2 { margin-top: 0; }
+.passos .intro { background: #f6f6f4; border-left: 2.5pt solid %(cor)s; padding: 4mm 5mm;
+                 margin-bottom: 6mm; font-size: 9.5pt; color: #333; }
+.passos h3 { font-size: 10pt; margin: 6mm 0 3mm; color: %(cor)s; }
+.item { margin-bottom: 3.5mm; page-break-inside: avoid; }
+.item .box { display: inline-block; width: 3.2mm; height: 3.2mm; border: .8pt solid #666;
+             margin-right: 2.5mm; vertical-align: -0.2mm; }
+.item .tx { font-weight: 600; }
+.item .pq { font-size: 8.5pt; color: #777; margin: .8mm 0 0 5.7mm; }
 .linha { border-bottom: .6pt solid #c4c4c4; height: 6.5mm; }
 footer { margin-top: 9mm; padding-top: 3mm; border-top: .6pt solid #ddd;
          font-size: 8pt; color: #999; }
@@ -83,6 +93,18 @@ def checar_slop(caminho, texto):
     return achados
 
 
+def carregar_passos(vertical_dir: Path) -> dict:
+    base = RAIZ / "proximos-passos.yaml"
+    if not base.exists():
+        return {}
+    passos = yaml.safe_load(base.read_text(encoding="utf-8")) or {}
+    extra = vertical_dir / "proximos-passos.yaml"
+    if extra.exists():
+        d = yaml.safe_load(extra.read_text(encoding="utf-8")) or {}
+        passos.setdefault("grupos", []).extend(d.get("grupos", []))
+    return passos
+
+
 def carregar(vertical_dir: Path) -> list[dict]:
     blocos = []
     v = yaml.safe_load((vertical_dir / "vertical.yaml").read_text(encoding="utf-8"))
@@ -92,7 +114,25 @@ def carregar(vertical_dir: Path) -> list[dict]:
     return sorted(blocos, key=lambda b: b.get("ordem", 99))
 
 
-def render_html(blocos, nome, cor, logo) -> str:
+def render_passos(passos, cor) -> str:
+    if not passos:
+        return ""
+    out = ["<section class='passos'>",
+           f"<h2><span class='n'>&#10003;</span> &nbsp;{html.escape(passos['titulo'])}</h2>",
+           f"<div class='intro'>{html.escape(' '.join(passos['intro'].split()))}</div>"]
+    for grupo in passos.get("grupos", []):
+        out.append(f"<h3>{html.escape(grupo['titulo'])}</h3>")
+        for item in grupo.get("itens", []):
+            out.append("<div class='item'>")
+            out.append(f"<span class='box'></span><span class='tx'>{html.escape(item['texto'])}</span>")
+            if item.get("porque"):
+                out.append(f"<div class='pq'>{html.escape(' '.join(item['porque'].split()))}</div>")
+            out.append("</div>")
+    out.append("</section>")
+    return "\n".join(out)
+
+
+def render_html(blocos, nome, cor, logo, passos=None) -> str:
     partes = [
         "<!doctype html><html lang='pt-BR'><head><meta charset='utf-8'>",
         f"<style>{CSS % {'cor': cor}}</style></head><body>",
@@ -121,6 +161,7 @@ def render_html(blocos, nome, cor, logo) -> str:
             if q.get("tipo") in ("texto", "lista"):
                 partes.append("<div class='linha'></div>")
             partes.append("</div>")
+    partes.append(render_passos(passos, cor))
     partes.append(
         "<footer>Pode pular o que não souber. O que ficar em branco eu trato como ponto em "
         "aberto e a gente resolve depois.</footer></body></html>"
@@ -269,8 +310,17 @@ def main() -> None:
 
     saida = args.cliente / "00-intake"
     saida.mkdir(parents=True, exist_ok=True)
-    (saida / "intake.html").write_text(render_html(blocos, args.nome, cor, logo), encoding="utf-8")
-    (saida / "roteiro-call.md").write_text(render_roteiro(blocos, args.nome), encoding="utf-8")
+    passos = carregar_passos(args.vertical)
+    (saida / "intake.html").write_text(render_html(blocos, args.nome, cor, logo, passos), encoding="utf-8")
+    roteiro = render_roteiro(blocos, args.nome)
+    if passos:
+        roteiro += "\n## " + passos["titulo"] + "\n\n"
+        for g in passos.get("grupos", []):
+            roteiro += f"**{g['titulo']}**\n\n"
+            for i in g.get("itens", []):
+                roteiro += f"- [ ] {i['texto']}\n"
+            roteiro += "\n"
+    (saida / "roteiro-call.md").write_text(roteiro, encoding="utf-8")
     (saida / "whatsapp.txt").write_text(render_whatsapp(blocos, args.nome, args.contexto), encoding="utf-8")
 
     slop = []
@@ -292,6 +342,7 @@ def main() -> None:
 
     print(json.dumps({
         "perguntas_pdf": no_pdf,
+        "itens_proximos_passos": sum(len(g.get("itens", [])) for g in passos.get("grupos", [])),
         "so_call": sum(1 for b in blocos for q in b.get("perguntas", []) if q.get("so_call")),
         "cortadas_pela_pesquisa": fora_por_pesquisa,
         "cortadas_pelo_cliente": fora_pelo_cliente,

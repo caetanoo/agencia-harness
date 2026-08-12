@@ -1,0 +1,75 @@
+# Fecha o PDF de intake com o que o CLIENTE precisa deixar pronto.
+#
+# Muda a natureza do documento. Deixa de ser só extração e vira entrega: mostra
+# que a agência já sabe o que tem que acontecer, e antecipa o problema real de
+# toda campanha nova, que é lead chegando numa operação que não está pronta pra
+# receber.
+#
+# Cada item traz o porquê. Checklist sem motivo não é seguido.
+#
+# Verticais podem acrescentar itens em proximos-passos.yaml na pasta delas.
+
+titulo: O que vale deixar pronto antes de começar
+intro: >-
+  Enquanto eu monto a campanha, tem umas coisas que dependem de vocês. Não precisa estar
+  tudo pronto no dia um, mas quanto mais dessas estiver de pé, menos gente vai chegar e
+  se perder no caminho.
+
+grupos:
+  - titulo: Atendimento
+    itens:
+      - texto: "Trocar o WhatsApp para o Business, se ainda não for"
+        porque: >-
+          Dá pra usar etiqueta, resposta rápida e mensagem de saudação. Sem isso, quem
+          chegou e ainda não foi respondido some no meio da conversa do dia.
+
+      - texto: "Escrever a mensagem que a pessoa recebe assim que chama"
+        porque: >-
+          Ela precisa saber que foi vista e quando vai ter resposta. Duas linhas resolvem, e
+          isso segura a pessoa que ia desistir nos primeiros minutos.
+
+      - texto: "Combinar quem responde primeiro, e quem assume se essa pessoa estiver ocupada"
+        porque: "Quem chega por anúncio decide rápido. Se ficar duas horas sem resposta, já foi."
+
+      - texto: "Decidir o que fazer no fim de semana e fora do horário"
+        porque: >-
+          Ou alguém olha, ou a mensagem automática avisa quando vai ter retorno. As duas
+          funcionam, mas precisa ser uma decisão e não um acaso.
+
+  - titulo: Processo de venda
+    itens:
+      - texto: "Definir as 3 ou 4 perguntas que vocês fazem pra saber se vale seguir"
+        porque: >-
+          As mesmas perguntas, feitas por qualquer um da equipe, na mesma ordem. É o que
+          permite separar rápido quem tem chance de quem não tem, sem gastar tempo à toa.
+
+      - texto: "Combinar quantas vezes voltar a chamar quem não respondeu, e em que intervalo"
+        porque: >-
+          É a coisa que mais aumenta venda em qualquer operação, e a mais esquecida. A
+          maioria responde uma vez e não volta nunca mais. Um retorno no dia seguinte e
+          outro depois de três dias já muda o número.
+
+      - texto: "Escolher onde anotar quem está esperando retorno"
+        porque: >-
+          Planilha serve. O que não serve é ficar na memória, porque a partir de dez pessoas
+          por semana alguém é esquecido, e esse alguém custou dinheiro de anúncio.
+
+  - titulo: Marca e aprovação
+    itens:
+      - texto: "Juntar logo em arquivo aberto, fotos da equipe e do escritório"
+        porque: "Anúncio com foto de banco de imagem rende menos que anúncio com a cara de vocês."
+
+      - texto: "Definir quem aprova um anúncio antes de ir ao ar, e em quanto tempo"
+        porque: >-
+          Quem responde pelo que foi anunciado é a empresa, então a aprovação é de vocês. Só
+          precisa ser rápida, senão a campanha fica parada esperando.
+
+      - texto: "Me passar acesso às redes por convite, nunca por senha"
+        porque: "Convite mantém o controle com vocês e pode ser tirado a qualquer momento."
+
+  - titulo: Prazo
+    itens:
+      - texto: "Abrir a verificação do negócio na plataforma de anúncios"
+        porque: >-
+          Setor financeiro costuma exigir isso, e o processo é fila. Começar cedo evita a
+          campanha ficar pronta e travada esperando liberação.

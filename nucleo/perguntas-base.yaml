@@ -1,0 +1,113 @@
+# Blocos universais do intake — valem para qualquer vertical.
+#
+# O que é específico de segmento (números do negócio e oferta) vive em
+# verticais/<slug>/perguntas.yaml, porque é ali que o vocabulário muda.
+#
+# Campos de cada pergunta:
+#   id          identificador estável; usado como `fonte` na extração
+#   texto       o que vai no PDF
+#   tipo        numero | texto | lista | escolha
+#   preenche    variável de economics.json que esta resposta alimenta (opcional)
+#   ajuda       exemplo ou esclarecimento, impresso menor sob a pergunta
+#   pesquisavel se true, a pesquisa de desk pode responder e a pergunta pode SAIR do PDF
+#
+# Teto de 20 perguntas no PDF final, somando núcleo + vertical. É teto, não meta:
+# pergunta já respondida com confiança pela pesquisa sai. Formulário curto é
+# formulário respondido.
+
+versao: 1
+
+blocos:
+  - id: C
+    titulo: Cliente e histórico
+    ordem: 3
+    perguntas:
+      - id: c1
+        texto: "Descreva o cliente que mais compra de vocês hoje. Idade, o que faz, o que o preocupa."
+        tipo: texto
+        ajuda: "Pense em três clientes reais que fecharam nos últimos meses, não no cliente ideal."
+        pesquisavel: false
+
+      - id: c2
+        texto: "De onde vêm os clientes hoje? Indicação, tráfego, parceria, carteira antiga?"
+        tipo: texto
+        ajuda: "Se der, uma proporção aproximada de cada origem."
+        pesquisavel: false
+
+      - id: c3
+        texto: "Qual a objeção que mais aparece e faz a venda não fechar?"
+        tipo: texto
+        ajuda: "A frase que o cliente fala, do jeito que ele fala."
+        pesquisavel: false
+
+      - id: c4
+        texto: "Conte o caso do seu melhor cliente. Como chegou, por que fechou, quanto tempo ficou."
+        tipo: texto
+        ajuda: "Um caso concreto vale mais que uma descrição de perfil."
+        pesquisavel: false
+        so_call: true   # história: morre em formulário, rende em conversa
+
+  - id: D
+    titulo: Operação comercial
+    ordem: 4
+    perguntas:
+      - id: d1
+        texto: "Quem atende um pedido de cotação que chega hoje? Nome e função."
+        tipo: texto
+        pesquisavel: false
+
+      - id: d2
+        texto: "No limite, quantas cotações novas a equipe consegue atender por dia?"
+        tipo: numero
+        preenche: capacidade_atendimento
+        ajuda: >-
+          Sem heroísmo: o número que dá para sustentar toda semana, com a equipe atual.
+          Este número define o teto de verba — anunciar acima dele gera lead que ninguém
+          atende, e lead não atendido custa igual e não vende.
+        pesquisavel: false
+
+      - id: d3
+        texto: "Em quanto tempo, na média real, vocês respondem um contato novo?"
+        tipo: numero
+        preenche: tempo_resposta_minutos
+        ajuda: "Em minutos. A média real, não a meta. Inclui fim de semana e horário de almoço?"
+        pesquisavel: false
+
+      - id: d4
+        texto: "Por onde o atendimento acontece, e onde a cotação em aberto fica registrada?"
+        tipo: texto
+        ajuda: >-
+          WhatsApp, telefone, presencial? Se for WhatsApp, número comercial ou pessoal?
+          E o acompanhamento é em CRM, planilha ou na cabeça? Planilha é resposta válida —
+          só precisamos saber onde o lead vai parar.
+        pesquisavel: false
+
+  - id: E
+    titulo: Acessos e ativos
+    ordem: 5
+    perguntas:
+      - id: e1
+        texto: "Site ou página de captura: existe? Qual o endereço e quem consegue editar?"
+        tipo: texto
+        ajuda: "Se não existe, também é resposta — muda o plano."
+        pesquisavel: true
+
+      - id: e2
+        texto: "Quais redes sociais estão ativas e quem publica nelas?"
+        tipo: texto
+        pesquisavel: true
+
+      - id: e3
+        texto: "Já existe Business Manager, conta de anúncio ou pixel instalado? Em nome de quem?"
+        tipo: texto
+        ajuda: >-
+          Importante saber o titular. Se estiver no perfil pessoal de alguém que saiu, ou
+          numa conta criada por terceiro, resolver isso leva dias e trava o lançamento.
+          Não envie senha — o acesso correto é por convite de parceiro.
+        pesquisavel: false
+
+      - id: e4
+        texto: "Existe logo, manual de marca ou material publicitário já aprovado?"
+        tipo: texto
+        ajuda: "Arquivo aberto se possível. PNG de WhatsApp serve para começar."
+        pesquisavel: false

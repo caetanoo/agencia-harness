@@ -71,6 +71,42 @@ def exigidas(vertical: dict) -> list[str]:
     return sorted(set(variaveis_livres(formula)) | set(extras))
 
 
+def carregar_perguntas(base: Path, vertical_dir: Path, vertical: dict) -> list[dict]:
+    """Mescla os blocos do núcleo com os da vertical."""
+    blocos: list[dict] = []
+    for caminho in (base, vertical_dir / vertical.get("blocos_intake", "perguntas.yaml")):
+        if caminho.exists():
+            dados = yaml.safe_load(caminho.read_text(encoding="utf-8")) or {}
+            blocos.extend(dados.get("blocos", []))
+    return sorted(blocos, key=lambda b: b.get("ordem", 99))
+
+
+def validar_cobertura(vertical: dict, blocos: list[dict], lista: list[str]) -> None:
+    """Toda variável que o portão exige precisa ter uma pergunta que a preencha.
+
+    Sem esta checagem, o portão barraria por um dado que nenhuma pergunta pede — e o
+    cliente nunca teria como respondê-lo. O fluxo travaria para sempre, sem que nada
+    no sistema indicasse o motivo.
+    """
+    preenchidas = {
+        p["preenche"]
+        for bloco in blocos
+        for p in bloco.get("perguntas", [])
+        if p.get("preenche")
+    }
+    descobertas = [v for v in lista if v not in preenchidas]
+    if descobertas:
+        print(
+            "ERRO: variáveis exigidas pelo portão que nenhuma pergunta preenche:\n"
+            + "".join(f"  - {v}\n" for v in descobertas)
+            + "  O portão barraria por dado que o cliente nunca teria como responder.\n"
+            "  Corrija: acrescente a pergunta com 'preenche: <variavel>', ou remova a\n"
+            "  variável da fórmula / de variaveis_criticas.",
+            file=sys.stderr,
+        )
+        sys.exit(1)
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--vertical", required=True, type=Path)
@@ -81,8 +117,26 @@ def main() -> None:
     vertical = carregar_vertical(args.vertical)
     lista = exigidas(vertical)
 
+    base = Path(__file__).resolve().parent.parent / "perguntas-base.yaml"
+    blocos = carregar_perguntas(base, args.vertical.parent, vertical)
+    validar_cobertura(vertical, blocos, lista)
+
     if args.so_validar_contrato:
-        print(json.dumps({"vertical": vertical["slug"], "exigidas": lista}, ensure_ascii=False))
+        todas = [q for b in blocos for q in b.get("perguntas", [])]
+        no_pdf = [q for q in todas if not q.get("so_call")]
+        total = len(no_pdf)
+        print(json.dumps(
+            {
+                "vertical": vertical["slug"],
+                "exigidas": lista,
+                "blocos": [b["id"] for b in blocos],
+                "perguntas_pdf": total,
+                "perguntas_so_call": len(todas) - total,
+                "pesquisaveis": sum(1 for q in no_pdf if q.get("pesquisavel")),
+                "aviso_teto": None if total <= 20 else f"{total} perguntas — acima do teto de 20; a pesquisa precisa cortar pelo menos {total - 20}",
+            },
+            ensure_ascii=False, indent=2,
+        ))
         sys.exit(0)
 
     if not args.respostas or not args.respostas.exists():

@@ -1,0 +1,224 @@
+#!/usr/bin/env python3
+"""Monta os três artefatos de intake a partir dos YAML de perguntas.
+
+    intake.html      → vira intake.pdf pelo Chrome headless
+    roteiro-call.md  → mesmas perguntas em ordem de conversa, + as `so_call`
+    whatsapp.txt     → versão copiável
+
+Regras que o script impõe (não são sugestões ao modelo):
+
+- `so_call: true` sai do PDF e entra só no roteiro. Pergunta que é história ou
+  julgamento morre em formulário e rende em conversa.
+- Pergunta com `pesquisavel: true` cujo id esteja em --respondidas sai do PDF e
+  vai para o roteiro como confirmação rápida. Formulário curto é formulário
+  respondido.
+- Se o total no PDF passar de --teto, falha. Sem isso o teto é decorativo.
+
+Uso:
+    montar_intake.py --vertical verticais/seguros --cliente ~/agencia-clientes/planejo-seguros \
+                     --nome "PLANEJO SEGUROS" [--respondidas e1,e2] [--marca nucleo/marca]
+"""
+import argparse
+import html
+import json
+import subprocess
+import sys
+from datetime import date
+from pathlib import Path
+
+import yaml
+
+RAIZ = Path(__file__).resolve().parent.parent
+CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+
+CSS = """
+@page { size: A4; margin: 18mm 16mm 16mm; }
+* { box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+       color: #1a1a1a; font-size: 10.5pt; line-height: 1.5; margin: 0; }
+header { border-bottom: 2.5pt solid %(cor)s; padding-bottom: 4mm; margin-bottom: 7mm; }
+h1 { font-size: 19pt; margin: 0 0 1.5mm; letter-spacing: -.01em; }
+.sub { color: #666; font-size: 9.5pt; }
+.intro { background: #f6f6f4; border-left: 2.5pt solid %(cor)s; padding: 4mm 5mm;
+         margin-bottom: 7mm; font-size: 9.5pt; color: #333; }
+h2 { font-size: 9.5pt; text-transform: uppercase; letter-spacing: .09em; color: #555;
+     border-bottom: 1pt solid #ddd; padding-bottom: 1.5mm; margin: 8mm 0 4mm; }
+h2 .n { color: %(cor)s; font-weight: 700; }
+.q { margin-bottom: 5mm; page-break-inside: avoid; }
+.q .txt { font-weight: 600; margin: 0 0 1mm; }
+.q .aj { font-size: 8.5pt; color: #777; margin: 0 0 2mm; font-weight: 400; }
+.linha { border-bottom: .6pt solid #c4c4c4; height: 6.5mm; }
+footer { margin-top: 9mm; padding-top: 3mm; border-top: .6pt solid #ddd;
+         font-size: 8pt; color: #999; }
+"""
+
+INTRO = (
+    "Estas perguntas existem para que a estratégia seja construída sobre os números reais "
+    "do seu negócio, e não sobre suposição nossa. <b>Não precisa ser exato</b> — se for "
+    "estimativa, escreva que é estimativa. <b>Um campo em branco é uma resposta melhor "
+    "que um número chutado</b>, porque nós tratamos o que falta como pergunta em aberto e "
+    "não como fato."
+)
+
+
+def carregar(vertical_dir: Path) -> list[dict]:
+    blocos = []
+    v = yaml.safe_load((vertical_dir / "vertical.yaml").read_text(encoding="utf-8"))
+    for caminho in (RAIZ / "perguntas-base.yaml", vertical_dir / v.get("blocos_intake", "perguntas.yaml")):
+        dados = yaml.safe_load(caminho.read_text(encoding="utf-8")) or {}
+        blocos.extend(dados.get("blocos", []))
+    return sorted(blocos, key=lambda b: b.get("ordem", 99))
+
+
+def render_html(blocos, nome, cor, logo) -> str:
+    partes = [
+        "<!doctype html><html lang='pt-BR'><head><meta charset='utf-8'>",
+        f"<style>{CSS % {'cor': cor}}</style></head><body>",
+        "<header>",
+    ]
+    if logo:
+        partes.append(f"<img src='{logo}' style='height:11mm;margin-bottom:3mm'>")
+    partes += [
+        f"<h1>Diagnóstico inicial — {html.escape(nome)}</h1>",
+        f"<div class='sub'>Levantamento para estruturação de tráfego pago · "
+        f"{date.today().strftime('%d/%m/%Y')}</div></header>",
+        f"<div class='intro'>{INTRO}</div>",
+    ]
+    n = 0
+    for bloco in blocos:
+        perguntas = [q for q in bloco.get("perguntas", []) if not q.get("_fora")]
+        if not perguntas:
+            continue
+        partes.append(f"<h2><span class='n'>{bloco['id']}</span> &nbsp;{html.escape(bloco['titulo'])}</h2>")
+        for q in perguntas:
+            n += 1
+            partes.append("<div class='q'>")
+            partes.append(f"<p class='txt'>{n}. {html.escape(q['texto'])}</p>")
+            if q.get("ajuda"):
+                partes.append(f"<p class='aj'>{html.escape(' '.join(q['ajuda'].split()))}</p>")
+            partes.append("<div class='linha'></div>")
+            if q.get("tipo") in ("texto", "lista"):
+                partes.append("<div class='linha'></div>")
+            partes.append("</div>")
+    partes.append(
+        "<footer>Um campo em branco vira pergunta em aberto no diagnóstico — nunca um número "
+        "estimado por nós sem aviso.</footer></body></html>"
+    )
+    return "\n".join(partes)
+
+
+def render_roteiro(blocos, nome) -> str:
+    linhas = [
+        f"# Roteiro de call — {nome}", "",
+        "Mesmas perguntas do PDF, em ordem de conversa. As marcadas **[call]** existem só",
+        "aqui: são história ou julgamento, e morrem em formulário.", "",
+        "Grave com o Granola. Não leia como questionário — pergunte e reperguente.", "",
+    ]
+    for bloco in blocos:
+        perguntas = bloco.get("perguntas", [])
+        if not perguntas:
+            continue
+        linhas += [f"## {bloco['id']} · {bloco['titulo']}", ""]
+        for q in perguntas:
+            marca = " **[call]**" if q.get("so_call") else ""
+            if q.get("_fora") and not q.get("so_call"):
+                marca = " *(a pesquisa já respondeu — só confirmar)*"
+            linhas.append(f"- {q['texto']}{marca}")
+            if q.get("ajuda"):
+                linhas.append(f"  - _{' '.join(q['ajuda'].split())}_")
+        linhas.append("")
+    return "\n".join(linhas)
+
+
+def render_whatsapp(blocos, nome) -> str:
+    linhas = [
+        f"Oi! Para montar a estratégia da {nome} em cima dos números reais de vocês "
+        "(e não de suposição minha), preciso destas respostas.",
+        "",
+        "Pode responder por áudio, na ordem que quiser, e pular o que não souber — "
+        "campo em branco eu trato como pergunta em aberto, nunca como chute.",
+        "",
+    ]
+    n = 0
+    for bloco in blocos:
+        perguntas = [q for q in bloco.get("perguntas", []) if not q.get("_fora")]
+        if not perguntas:
+            continue
+        linhas.append(f"*{bloco['titulo']}*")
+        for q in perguntas:
+            n += 1
+            linhas.append(f"{n}. {q['texto']}")
+        linhas.append("")
+    return "\n".join(linhas)
+
+
+def main() -> None:
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--vertical", required=True, type=Path)
+    p.add_argument("--cliente", required=True, type=Path)
+    p.add_argument("--nome", required=True)
+    p.add_argument("--respondidas", default="", help="ids já respondidos pela pesquisa, separados por vírgula")
+    p.add_argument("--marca", type=Path)
+    p.add_argument("--teto", type=int, default=20)
+    args = p.parse_args()
+
+    respondidas = {x.strip() for x in args.respondidas.split(",") if x.strip()}
+    blocos = carregar(args.vertical)
+
+    fora_por_pesquisa = []
+    for bloco in blocos:
+        for q in bloco.get("perguntas", []):
+            if q.get("so_call"):
+                q["_fora"] = True
+            elif q["id"] in respondidas:
+                if not q.get("pesquisavel"):
+                    sys.exit(
+                        f"ERRO: '{q['id']}' foi marcada como respondida pela pesquisa, mas tem "
+                        "pesquisavel: false.\n  Número do negócio do cliente não vem de pesquisa "
+                        "de mercado — vem do cliente."
+                    )
+                q["_fora"] = True
+                fora_por_pesquisa.append(q["id"])
+
+    no_pdf = sum(1 for b in blocos for q in b.get("perguntas", []) if not q.get("_fora"))
+    if no_pdf > args.teto:
+        sys.exit(f"ERRO: {no_pdf} perguntas no PDF, teto é {args.teto}. Corte antes de gerar.")
+
+    cor = "#1a1a1a"
+    logo = None
+    marca_ausente = True
+    if args.marca and (args.marca / "cores.json").exists():
+        cor = json.loads((args.marca / "cores.json").read_text(encoding="utf-8")).get("primaria", cor)
+        marca_ausente = False
+    if args.marca and (args.marca / "logo.png").exists():
+        logo = (args.marca / "logo.png").resolve().as_uri()
+        marca_ausente = False
+
+    saida = args.cliente / "00-intake"
+    saida.mkdir(parents=True, exist_ok=True)
+    (saida / "intake.html").write_text(render_html(blocos, args.nome, cor, logo), encoding="utf-8")
+    (saida / "roteiro-call.md").write_text(render_roteiro(blocos, args.nome), encoding="utf-8")
+    (saida / "whatsapp.txt").write_text(render_whatsapp(blocos, args.nome), encoding="utf-8")
+
+    pdf_ok = False
+    if Path(CHROME).exists():
+        r = subprocess.run(
+            [CHROME, "--headless", "--disable-gpu", "--no-pdf-header-footer",
+             f"--print-to-pdf={saida / 'intake.pdf'}", str(saida / "intake.html")],
+            capture_output=True,
+        )
+        pdf_ok = r.returncode == 0 and (saida / "intake.pdf").exists()
+
+    print(json.dumps({
+        "perguntas_pdf": no_pdf,
+        "so_call": sum(1 for b in blocos for q in b.get("perguntas", []) if q.get("so_call")),
+        "cortadas_pela_pesquisa": fora_por_pesquisa,
+        "pdf": str(saida / "intake.pdf") if pdf_ok else None,
+        "html": str(saida / "intake.html"),
+        "marca_ausente": marca_ausente,
+        "aviso": None if pdf_ok else "Chrome falhou ou ausente — use o .html e imprima pelo navegador",
+    }, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()

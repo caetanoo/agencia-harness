@@ -1,0 +1,110 @@
+# Blocos específicos de corretagem de seguros.
+#
+# É aqui que o vocabulário muda de segmento para segmento — por isso "números do
+# negócio" e "oferta" são da vertical, e não do núcleo.
+#
+# Toda variável exigida pelo portão (as livres da fórmula do vertical.yaml, mais
+# as variaveis_criticas) precisa ter uma pergunta que a preencha. Sem isso o
+# portão barraria por um dado que ninguém pergunta, e o fluxo travaria para
+# sempre. `portao.py --so-validar-contrato` verifica essa cobertura.
+
+versao: 1
+
+blocos:
+  - id: A
+    titulo: Números do negócio
+    ordem: 1
+    perguntas:
+      - id: a1
+        texto: "Qual o prêmio médio anual das apólices que vocês vendem? Se variar muito por ramo, separe."
+        tipo: numero
+        preenche: premio_medio
+        ajuda: >-
+          Prêmio é o valor que o segurado paga, não a sua comissão. Se a apólice é
+          parcelada, considere o valor cheio do ano.
+        pesquisavel: false
+
+      - id: a2
+        texto: "Qual o percentual de comissão que a corretora recebe, por ramo?"
+        tipo: numero
+        preenche: pct_comissao
+        ajuda: "Se varia por seguradora, dê a faixa e diga qual seguradora responde pela maior parte."
+        pesquisavel: false
+
+      - id: a3
+        texto: "De cada 10 clientes, quantos renovam com vocês no ano seguinte?"
+        tipo: numero
+        preenche: taxa_renovacao
+        ajuda: >-
+          Este é o número que mais muda a conta e o que corretora menos tem à mão. Uma
+          estimativa sua vale — só diga que é estimativa. Sem ele, toda meta de custo por
+          lead sai errada, porque um cliente que renova quatro anos vale quatro vezes a
+          primeira comissão.
+        pesquisavel: false
+
+      - id: a4
+        texto: "Em média, por quantos anos um cliente permanece com vocês antes de sair?"
+        tipo: numero
+        preenche: horizonte_anos
+        ajuda: "Se não souber, um chute honesto com a razão dele é melhor que um número redondo."
+        pesquisavel: false
+
+      - id: a5
+        texto: "De cada 10 cotações que vocês fazem, quantas viram apólice?"
+        tipo: numero
+        preenche: taxa_fechamento
+        ajuda: >-
+          É o que separa custo por lead de custo por cliente. Se nunca mediram, diga isso —
+          vira a primeira coisa que passamos a medir.
+        pesquisavel: false
+
+      - id: a6
+        texto: "Quantas apólices novas vocês emitem por mês, em média?"
+        tipo: numero
+        preenche: ticket_medio_mensal
+        ajuda: "Só as novas, sem contar renovação."
+        pesquisavel: false
+        so_call: true   # não é exigida pelo portão; sai naturalmente na conversa
+
+  - id: B
+    titulo: Oferta e produto
+    ordem: 2
+    perguntas:
+      - id: b1
+        texto: "Quais ramos você quer vender por tráfego pago? E por quê esses?"
+        tipo: lista
+        ajuda: "Auto, vida, saúde, empresarial, residencial, RC, frota. Escolher tudo é escolher nada."
+        pesquisavel: false
+
+      - id: b2
+        texto: "Qual ramo dá mais lucro para vocês hoje, considerando comissão e trabalho de atender?"
+        tipo: texto
+        ajuda: >-
+          Nem sempre é o de maior comissão. Um ramo que paga bem mas consome três semanas de
+          negociação pode valer menos que um de ticket baixo e fechamento rápido.
+        pesquisavel: false
+        so_call: true   # julgamento: precisa de repergunta, não cabe em linha de PDF
+
+      - id: b3
+        texto: "Com quais seguradoras vocês trabalham, e qual responde pela maior parte da carteira?"
+        tipo: lista
+        ajuda: >-
+          Precisamos disso também para o bloco de identificação obrigatório da peça
+          publicitária, que exige a seguradora e o número de processo SUSEP do produto.
+        pesquisavel: false
+
+      - id: b4
+        texto: "O que vocês NÃO querem vender, ou não conseguem atender bem?"
+        tipo: texto
+        ajuda: >-
+          Tão importante quanto o que vender. Evita gastar verba atraindo lead que vocês vão
+          recusar — e lead recusado custa igual.
+        pesquisavel: false
+
+      - id: b5
+        texto: "Vocês têm registro SUSEP ativo? Qual o número?"
+        tipo: texto
+        ajuda: >-
+          Obrigatório no material publicitário, e algumas plataformas exigem comprovação de
+          habilitação para anunciar seguro. Se ainda não tem, é bloqueante — resolver leva dias.
+        pesquisavel: false

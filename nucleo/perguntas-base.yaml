@@ -24,7 +24,7 @@
 #   A oferta e mensagem · B persona e segmentação · C diferencial e prova
 #   BA base instalada e recorrência · D objeção · E destino · F produção
 
-versao: 6
+versao: 7
 
 blocos:
   - id: A
@@ -288,6 +288,28 @@ blocos:
         ajuda: >-
           Se cada um atende de um jeito, o resultado muda conforme quem pegou a conversa, e
           fica impossível saber se o problema foi o anúncio ou o atendimento.
+        pesquisavel: false
+
+      - id: e7
+        texto: >-
+          Hoje, onde fica anotado quem procurou e ainda não fechou? Planilha, caderno,
+          sistema, ou fica no WhatsApp mesmo?
+        tipo: texto
+        ajuda: >-
+          Caderno e WhatsApp são respostas normais, não tem problema nenhum. Só preciso
+          saber de onde a gente parte, porque a partir de dez pessoas por semana alguém é
+          esquecido, e esse alguém custou dinheiro de anúncio.
+        pesquisavel: false
+
+      - id: e8
+        texto: >-
+          Quem procura vocês normalmente já sabe que esse tipo de serviço existe, ou vocês
+          precisam explicar do zero?
+        tipo: texto
+        ajuda: >-
+          Muda a conversa inteira. Quem nunca ouviu falar precisa entender o que é antes de
+          querer. Quem já pesquisou em outro lugar quer condição e prazo, e se irrita com
+          explicação básica. Se chegam os dois tipos, me diz mais ou menos a proporção.
         pesquisavel: false
 
   - id: F

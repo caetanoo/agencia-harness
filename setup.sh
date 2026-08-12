@@ -79,6 +79,26 @@ for v in "$H"/verticais/*/vertical.yaml; do
 done
 
 echo
+echo "Fiação dos clientes:"
+# .claude/ de cada cliente é DERIVADO, não versionado: os symlinks e os caminhos
+# dos hooks são absolutos e específicos desta máquina. Versioná-los quebraria o
+# clone em outro computador — que é justamente o cenário que o repositório existe
+# para atender. Reconstruído aqui, de forma idempotente.
+for marcador in "$C"/*/.agencia-cliente.json; do
+  [[ -e "$marcador" ]] || continue
+  cli="$(dirname "$marcador")"
+  slug="$(basename "$cli")"
+  mkdir -p "$cli/.claude"
+  ln -sfn "$H/.claude/skills" "$cli/.claude/skills"
+  ln -sfn "$H/.claude/agents" "$cli/.claude/agents"
+  cat > "$cli/.claude/settings.json" <<JSON
+{ "hooks": { "SessionStart": [ { "hooks": [ { "type": "command",
+  "command": "'$H/nucleo/scripts/session-start.sh' '$cli'" } ] } ] } }
+JSON
+  ok "$slug — skills, agents e hooks religados"
+done
+
+echo
 if [[ -z "$(git -C "$H" remote 2>/dev/null)" ]]; then
   nao "harness sem remote — o repositório existe só neste disco, sem cópia"
 fi
